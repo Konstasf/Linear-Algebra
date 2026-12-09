@@ -46,6 +46,7 @@
 \newtheorem{ex}[subsubsection]{Exercise}
 \newtheorem*{ex*}{Exercise}
 \newtheorem{exm}[subsubsection]{Exercise\dagger}
+\newtheorem{ext}[subsubsection]{Exercise\textreferencemark}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
 \setlength\parindent{0pt}
@@ -694,7 +695,7 @@ The commutator measures how far $A$ and $B$ are from commuting.
 \begin{prop}
 Let $A,B\in \mathbb{M}_n(\mathbb{C})$ both of them being hermitian, then $[A,B]$ is anit-hermitian, since $[A,B]^*=(AB-BA)^*=(B^*A^*-A^*B^*)=(BA-AB)=-[A,B]$.
 \end{prop}
-\begin{prop}[Jacobson's lemma]
+\begin{prop}[Jacobson's lemma]\label{Jacks}
     Let $A,B\in \mathbb{M}_n(\mathbb{C})$, if $A$ commutes with $[A,B]$ then $[A,B]$ is nilpotent.
 \end{prop}
 \newpage
@@ -1506,32 +1507,32 @@ The Jordan form also gives a non-algebraic description of the minimal polynomial
 
 \newpage
 \subsection{Exercises}
-\begin{exm}
+\begin{ext}
     Let $A,B\in \mathbb{M}_n(\mathbb{C})$. Prove that $AB$ and $BA$ have the same characteristic polynomial.
-\end{exm}
-\begin{exm}
+\end{ext}
+\begin{ext}
     Find $A,B\in\mathbb{M}_n(\mathbb{C})$ such that $AB$ and $BA$ have:
     \begin{itemize}
         \item Different ranks.
         \item Diffrent minimal polynomials.
         \item Different Jordan forms but the same minimal polynomial.
     \end{itemize}
-\end{exm}
+\end{ext}
 \begin{exm}
    Let $A\in\mathbb{M}_n(\mathbb{C})$. Prove that $\det(A)$ is the product of the eigenvalues (counting multiplicity) of $A$ and $\tr(A)$ is their sum.
 \end{exm}
 \begin{exm}
     Let $A\in\mathbb{M}_n(\mathbb{C})$. Apply the vieta formulas on the characteristic polynomial of $A$. Prove the identity $B^2=\tr(B)B-I\det(B)$ for $B\in \mathbb{M}_2(\mathbb{C})$.
 \end{exm}
-\begin{exm}
-    Let $A,B\mathbb{M}_n(\mathbb{C})$. Prove that if $A\sim B$ then they have the same Jordan decomposition, meaing that they share eigenvalues i.e. $\sigma(A)=\sigma(B)$. 
-\end{exm}
+\begin{ext}
+    Let $A,B\in\mathbb{M}_n(\mathbb{C})$. Prove that if $A\sim B$ then they have the same Jordan decomposition, meaing that they share eigenvalues i.e. $\sigma(A)=\sigma(B)$. 
+\end{ext}
 \begin{ex}
     Let $p$ be prime. Can there be a non zero matrix $A$ in $\mathbb{M}_{p-1}(\mathbb{Q})$ with $A^p=A$ and $\tr(A)=0$?
 \end{ex}
-\begin{ex}\label{P}
+\begin{ext}\label{P}
     Let $p$ be an odd prime. Let $A\in\mathbb{M}_p(\mathbb{Q})$ such that $\det(A^p+I)=0$ and $\det(A+I)\neq 0$. Prove that $\tr(A)$ is an eigenvalue of $A+I$.
-\end{ex}
+\end{ext}
 \begin{ex}
     Let $A,B \in \mathbb{M}_n(\mathbb{C})$ have the same characteristic polynomial. Must they be similar? What if they have the same minimal polynomial?
 \end{ex}
@@ -1550,14 +1551,14 @@ The Jordan form also gives a non-algebraic description of the minimal polynomial
 \begin{exm}
     Let $A,B \in \mathbb{M}_n(\mathbb{C})$ with $AB-BA=A$. Prove that all eigenvalues of $A$ are $0$.
     What do its characteristic and minimal polynomials look like?
-    (Hint: Newton's identities.)
+    (Hint: Newton's identities or Jacobson's lemma [\ref{Jacks}] )
 \end{exm}
 \begin{ex}[SEEMOUS 2023 P1]
     Let $A,B \in \mathbb{M}_n(\mathbb{C})$ with $A=AB-BA+A^2B-2ABA+BA^2+A^2BA-ABA^2$. Prove that $\det(A)=0$.
 \end{ex}
-\begin{exm}
+\begin{ext}
     Let $A\in \mathbb{M}_n(\mathbb{C})$. Prove that $A^T \sim A$.
-\end{exm}
+\end{ext}
 \begin{ex}
     Let $A,B\in \mathbb{M}_n(\mathbb{C})$ and $f:\mathbb{M}_n(\mathbb{C}) \to \mathbb{M}_n(\mathbb{C})$, $f(X)=AX-XB$. Prove that $f$ is an isomorphism if and only if $A$ and $B$ have no common eigenvalue.
 \end{ex}
@@ -1571,10 +1572,10 @@ The Jordan form also gives a non-algebraic description of the minimal polynomial
 \begin{ex}
     Let $A,B,C,D\in \mathbb{M}_n(\mathbb{C})$ with $\det(AC)\neq0$ and $A^kB=C^kD$ for all $k\geq 1$. Prove that $B=D$.
 \end{ex}
-\begin{ex}
+\begin{ext}
     Let $A$ be a matrix with non-zero trace. Prove that $A^2=\Tr(A) A$ if and only if $\Rank(A)=1$.
-\end{ex}
-\begin{ex}
+\end{ext}
+\begin{ext}
     Let $A\in \mathbb{M}_n(\mathbb{C})$. Prove that
     \[\det(A)=\frac{1}{n!}\det\begin{bmatrix}
     \Tr(A) & 1 & 0 & \cdots & \cdots & 0 \\
@@ -1584,15 +1585,15 @@ The Jordan form also gives a non-algebraic description of the minimal polynomial
     \Tr(A^{n-1}) & \Tr(A^{n-2}) & \cdots & \cdots & \Tr(A) & n-1 \\
      \Tr(A^{n}) & \Tr(A^{n-1}) & \cdots & \cdots & \Tr(A^2) & \Tr(A)
     \end{bmatrix}.\]
-\end{ex}
+\end{ext}
 This is a consequence of Newton's identities, and it shows that if $\Tr(A^i)=0$ for $i=1,\ldots ,n$ then $\det(A)=0$.
-\begin{ex}[AUTH SEEMOUS TST 2025]\label{AST25}
+\begin{ext}[AUTH SEEMOUS TST 2025]\label{AST25}
     Let $A,B \in \mathbb{M}_n(\mathbb{C})$ with $A+I$ invertible and $AB+A=B^2+B$, and let $k$ be the algebraic multiplicity of the eigenvalue $-1$ of $B$. Prove that $\Rank(A-B)=k$.
-\end{ex}
-\begin{ex}[AUTH SEEMOUS TST 2021]
+\end{ext}
+\begin{ext}[AUTH SEEMOUS TST 2021]
     Let $A\in \mathbb{M}_n(\mathbb{C})$ have minimal polynomial of degree $m$, and let $B=\big(\Tr(A^{i+j-2})\big)_{i,j=1}^m\in \mathbb{M}_m(\mathbb{C})$ (with $A^0=I$). Prove that $A$ is diagonalizable if and only if $B$ is invertible.
-\end{ex}
-\begin{ex}
+\end{ext}
+\begin{ext}
     Let
     \[A=\begin{bmatrix}
         a & -a & -1 & 0 \\
@@ -1601,7 +1602,7 @@ This is a consequence of Newton's identities, and it shows that if $\Tr(A^i)=0$ 
         0 & 1 & a & -a
     \end{bmatrix}.\]
     Find all rational $a$ for which $A=X^2$ for some matrix $X$ with rational entries.
-\end{ex}
+\end{ext}
 \begin{ex}
     Let $A,B\in\mathbb{M}_n(\mathbb{C})$, $n\geq2$, with
     \begin{itemize}
@@ -1614,7 +1615,7 @@ This is a consequence of Newton's identities, and it shows that if $\Tr(A^i)=0$ 
         \item if $A$ and $B$ have no common eigenvalue, then $A+B=O$.
     \end{itemize}
 \end{ex}
-\begin{ex}[Gazeta Matematic\u{a} 498]\label{GM}
+\begin{ext}[Gazeta Matematic\u{a} 498]\label{GM}
     Let $A,B\in \mathbb{M}_n(\mathbb{C})$ with
     \[A^2-B^2-I_n=\frac{1}{3}(AB-BA).\]
     Prove that:
@@ -1622,29 +1623,29 @@ This is a consequence of Newton's identities, and it shows that if $\Tr(A^i)=0$ 
         \item $\det(A^2-B^2)=\det(A-B)\det(A+B)=1$;
         \item $(AB-BA)^n=O$.
     \end{itemize}
-\end{ex}
-\begin{ex}[SEEMOUS 2022 P1]\label{S22P1}
+\end{ext}
+\begin{ext}[SEEMOUS 2022 P1]\label{S22P1}
     Let $A,B\in \mathbb{M}_n(\mathbb{C})$ with $AB^2A=AB$. Prove that:
     \begin{itemize}
         \item $(AB)^2=AB$;
         \item $(AB-BA)^3=O$.
     \end{itemize}
-\end{ex}
+\end{ext}
 \newpage
 \section{Diagonal forms}
-\begin{theorem}[Schur's theorem]
+\begin{theorem}[Schur's Triangularization Theorem]
     For every $A\in \mathbb{M}_n(\mathbb{C})$ there is a unitary $U$ such that $A=U^*TU$ with $T$ upper triangular; the diagonal entries of $T$ are the eigenvalues of $A$ (with algebraic multiplicity).
 \end{theorem}
 \begin{remark}
     One can equally make $T$ lower triangular. This is helpful when working with products such as $AA^*$, where the diagonal entries are easier to compute for one triangular shape than for the other.
 \end{remark}
-\begin{theorem}[Simultaneous diagonalization]
+\begin{theorem}[Simultaneous Diagonalization]
     If $A_1,\ldots,A_k$ are pairwise commuting diagonalizable matrices, there is an invertible $V$ such that every $V^{-1} A_i V$ is diagonal.
 \end{theorem}
-\begin{theorem}[Simultaneous triangularization]
+\begin{theorem}[Simultaneous Triangularization]
     If $A_1,\ldots,A_k\in\mathbb{M}_n(\mathbb{C})$ pairwise commute, there is a unitary $U$ such that every $U^{*} A_i U$ is upper triangular.
 \end{theorem}
-\begin{theorem}[Simultaneous unitary diagonalization]
+\begin{theorem}[Simultaneous Unitary Diagonalization]
     If $A_1,\ldots,A_k\in\mathbb{M}_n(\mathbb{C})$ are pairwise commuting and each is unitarily diagonalizable (i.e.\ normal), there is a unitary $U$ such that every $U^{*} A_i U$ is diagonal.
 \end{theorem}
 It is worth taking a minute to play with eigenvectors under the assumption of commutativity: if $AB=BA$, then $B$ maps each eigenspace of $A$ into itself.
@@ -1745,7 +1746,7 @@ Let $A\in \mathbb{M}_n(\mathbb{R})$ show that there is a real vector $x$ such th
     Let $A\in \mathbb{M}_n(\mathbb{C})$ if $x^TAx=0$ for all $x$ is $A$ the zero matrix, what about if $x^*Ax=0$ for all $x$?
 \end{ex}
 \newpage
-\section{Matrix Norms}
+\section{Matrix Norms and Inner-Products}
 \begin{definition}
     A \emph{norm} on a $\mathbb{C}$-vector space $X$ is a function $\norm{\cdot} : X\to \mathbb{R}$ such that for all $x,y\in X$ and $c\in\mathbb{C}$:
     \begin{itemize}
@@ -1780,6 +1781,13 @@ For the standard inner product on $\mathbb{R}^n$ this is the usual Euclidean len
 \begin{remark}
     Along with some other conditions the first part of the preciding lemma is called the $C*$ property that is in the heart of the theory of $C^*$ algebras.
 \end{remark}
+\begin{definition}\label{FInn}
+    We may define an inner-product on $\mathbb{M}_n(\mathbb{C})$ via $\langle A,B \rangle=\Tr(AB^*)$, note that the indused norm is the Frobenius norm.
+\end{definition}
+\begin{prop}[Shur's Inequality]\label{Shur's Ineq}
+    Let $A\in \mathbb{M}_n(\mathbb{C})$ with eigenvalues, then $\sum\limits_{\lambda}|\lambda|^2\leq \norm{A}_F^2$ with equality if and only if $A$ is normal.
+    In the sum we count multiplicity.
+\end{prop}
 \subsection{Exercises}
 \begin{ex}
     Prove that every operator norm is submultiplicative.
@@ -1798,7 +1806,12 @@ For the standard inner product on $\mathbb{R}^n$ this is the usual Euclidean len
     Let $x_1,\ldots,x_n$ be real numbers. Show that
     \[\sum_{k=1}^n\Big(\frac{x_1+x_2+\cdots +x_k}{k}\Big)^2\leq (3+2\sqrt{2})(x_1^2+x_2^2+ \cdots + x_n^2).\]
 \end{ex}
-
+\begin{ex}
+    Prove that the mapping in \ref{FInn} is indeed an inner-product.
+\end{ex}
+\begin{ex}
+    Prove \ref{Shur's Ineq}.
+\end{ex}
 \newpage
 \section{General ideas and problems}
 Here we provide solutions to some of the proposed problems that may use a combination of the techniques we mentioned so far.
