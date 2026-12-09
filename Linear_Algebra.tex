@@ -4,9 +4,47 @@
 % Commads
 \newcommand{\gr}{\selectlanguage{greek}}
 \newcommand{\en}{\selectlanguage{english}}
-\newcommand{\iso}{\scaleobj{1.3}{\hspace{1pt}{\simeq} \hspace{2pt}}}
+\newcommand{\iso}{\hspace{-3pt}\mathrel{\scalebox{1.25}[1]{$\simeq$}}\hspace{-1pt}}
 \newcommand{\double}{\hspace{2pt}}
 \newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\msim}{\hspace{-2pt}\mathrel{\scalebox{1.25}[1]{$\sim$}}\hspace{-2pt}}
+% Equals
+
+\newcommand{\eqscale}{1}   % width of = and \nneq
+
+\DeclareMathSymbol{\defaulteq}{\mathrel}{operators}{"3D}
+
+\makeatletter
+% = (typed as =)
+\newcommand{\scaledeq}{\mathrel{\mathpalette\scaled@eq\relax}}
+\newcommand{\scaled@eq}[2]{\scalebox{\eqscale}[1]{$\m@th#1\defaulteq$}}
+
+% matching ≠ (typed as \nneq)
+\newcommand{\nneq}{\mathrel{\mathpalette\nneq@\relax}}
+\newcommand{\nneq@}[2]{\ooalign{\scalebox{\eqscale}[1]{$\m@th#1\defaulteq$}\cr
+  \hidewidth$\m@th#1\vcenter{\hbox{\scalebox{0.7}{$\m@th#1/$}}}$\hidewidth\cr}}
+\makeatother
+
+\begingroup\lccode`~=`= \lowercase{\endgroup\def~}{\scaledeq}
+\AtBeginDocument{\mathcode`==\string"8000}
+%Set Minus
+
+\AddToHook{begindocument/end}{%
+  \renewcommand{\setminus}{\mathbin{\backslash}}%
+}
+
+% Mid
+\newcommand{\ndivslash}{0.85}   % slash size: 0.7 short ... 1 full
+
+\makeatletter
+\newcommand{\divides}{\mid}
+\newcommand{\ndivides}{\mathrel{\mathpalette\ndiv@\relax}}
+\newcommand{\ndiv@}[2]{\ooalign{$\m@th#1\mid$\cr
+  \hidewidth$\m@th#1\vcenter{\hbox{\scalebox{\ndivslash}{$\m@th#1/$}}}$\hidewidth\cr}}
+\makeatother
+
+
+
 % Dual map of f, written f' so it does not clash with the adjoint f^*.
 \newcommand{\dual}[1]{#1'}
 \newcommand{\ei}{e^{i\theta}}
@@ -24,6 +62,8 @@
 \usepackage{hyperref}
 \usepackage{physics}
 \usepackage{booktabs,array}
+\usepackage{pifont}
+\usepackage{graphicx}
 \renewcommand{\Tr}{\mathrm{Tr}}
 \DeclareMathOperator{\Rank}{rank}
 \DeclareMathOperator{\Null}{null}
@@ -47,6 +87,7 @@
 \newtheorem*{ex*}{Exercise}
 \newtheorem{exm}[subsubsection]{Exercise\dagger}
 \newtheorem{ext}[subsubsection]{Exercise\textreferencemark}
+\newtheorem{exs}[subsubsection]{Exercise\hspace{2pt}\ding{70}\hspace{-2pt}}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
 \setlength\parindent{0pt}
@@ -164,6 +205,20 @@
 
 
 
+\begingroup\lccode`~=`= \lowercase{\endgroup\def~}{\scaledeq}
+
+
+
+
+
+
+
+
+
+
+
+
+
 \begin{document}
 \makecover
 \tableofcontents
@@ -199,21 +254,20 @@
     \end{itemize}
     These two are linear but not multiplicative.
 \end{definition}
-\begin{prop} We have the followint idenitties:
+\begin{prop} We have the following identities:
     \begin{itemize}
         \item $\overline{z+w}=\overline{z}+\overline{w}$.
-        \item $\overline{zw}=\overline{z}\overline{w}$.
+        \item $\overline{zw}=\overline{z}\hspace{1pt}\overline{w}$.
         \item $\Re(z)=\frac{z+\overline{z}}{2}$.
         \item $\Im(z)=\frac{z-\overline{z}}{2i}$.
     \end{itemize}
 \end{prop}
-Define the complex number geometrically
 
 \begin{prop}
     For any real we get that $e^{i\theta}=\cos(\theta)+i\sin(\theta)$.
 \end{prop}
 \begin{prop}
-    We may use other coordinates to define a complex number such as the angle and modulus, if $z=x+iy$ with $|z|\neq 0$ we may write $z=\rho e^{i\theta}$ with $\rho=|z|$ and $\theta=\mathrm{arctan}(y/x)$ if $x=0$ then we take cases if $y>0$ take $\theta=\pi/2$ and if $y<0$ take $\theta=-\pi/2$.
+    We may use other coordinates to define a complex number such as the angle and modulus, if $z=x+iy$ with $|z|\nneq 0$ we may write $z=\rho e^{i\theta}$ with $\rho=|z|$ and $\theta=\mathrm{arctan}(y/x)$ if $x=0$ then we take cases if $y>0$ take $\theta=\pi/2$ and if $y<0$ take $\theta=-\pi/2$.
 \end{prop}
 \begin{prop}
     For $z=\rho \ei$ we get that $\overline{z}=\rho e^{-i\theta}$.
@@ -565,7 +619,7 @@ There are other products of matrices, but this one is the most natural and usefu
 We regard vectors as columns, i.e.\ elements of $\mathbb{M}_{n\times 1}(\mathbb{F})$.
 It is often useful to think of the rows or the columns of a matrix as vectors; try to describe the product $AB$ as a way of combining such vectors.
 \begin{definition}
-    A square matrix $D=(d_{i,j})$ is \emph{diagonal} if $d_{i,j}=0$ whenever $i\neq j$.
+    A square matrix $D=(d_{i,j})$ is \emph{diagonal} if $d_{i,j}=0$ whenever $i\nneq j$.
 \end{definition}
 \begin{definition}
     For $A=(a_{i,j})\in\mathbb{M}_{n\times m}(\mathbb{C})$ the \emph{conjugate matrix} is $\overline{A}=(\overline{a_{i,j}})\in\mathbb{M}_{n\times m}(\mathbb{C})$.
@@ -660,7 +714,7 @@ Below is a list of special square matrices. We restrict to $A\in\mathbb{M}_n(\ma
 \end{itemize}
 
 \begin{definition}
-    $A,B\in\mathbb{M}_n(\mathbb{F})$ are \emph{similar}, written $A\sim B$, if $A=U^{-1}BU$ for some invertible $U$, called a \emph{transition matrix}. If $A,B\in\mathbb{M}_n(\mathbb{C})$ and $U$ can be chosen unitary, $A$ and $B$ are \emph{unitarily similar}.
+    $A,B\in\mathbb{M}_n(\mathbb{F})$ are \emph{similar}, written $A\msim B$, if $A=U^{-1}BU$ for some invertible $U$, called a \emph{transition matrix}. If $A,B\in\mathbb{M}_n(\mathbb{C})$ and $U$ can be chosen unitary, $A$ and $B$ are \emph{unitarily similar}.
 \end{definition}
 \begin{remark}
     Similar matrices represent the same linear map of $V$ with respect to different bases.
@@ -701,7 +755,7 @@ Let $A,B\in \mathbb{M}_n(\mathbb{C})$ both of them being hermitian, then $[A,B]$
 \newpage
 \subsection{Exercises}
 \begin{exm}
-    Show that similarity is an equivalence relation on $\mathbb{M}_n(\mathbb{F})$, which justifies the notation $ A \sim B $.
+    Show that similarity is an equivalence relation on $\mathbb{M}_n(\mathbb{F})$, which justifies the notation $ A \msim B $.
 \end{exm}
 \begin{ex}
     Prove or disprove: if $A,B \in \mathrm{GL}(n,\mathbb{C})$ then $AB\in\mathrm{GL}(n,\mathbb{C})$. What about $BA$?
@@ -716,16 +770,16 @@ Let $A,B\in \mathbb{M}_n(\mathbb{C})$ both of them being hermitian, then $[A,B]$
     Let $A$ be a square matrix with $A^{5} - A^{4} + 4A^{2}+ \pi I=O$. Is $A$ invertible? If so, express $A^{-1}$ as a polynomial in $A$.
 \end{ex}
 \begin{ex}
-    Let $A\sim B$ and suppose $ A^7-3A^4+A^2-2A=O $. Find a polynomial $P$ with $ P(B)=O $.
+    Let $A\msim B$ and suppose $ A^7-3A^4+A^2-2A=O $. Find a polynomial $P$ with $ P(B)=O $.
 \end{ex}
 \begin{exm}
-    Let $A\sim B$ with $A$ invertible. Is $ B $ invertible?
+    Let $A\msim B$ with $A$ invertible. Is $ B $ invertible?
 \end{exm}
 \begin{exm}
     Let $A,B\in \mathbb{M}_n(\mathbb{C})$ with $AB=BA$ and $B$ invertible. Prove that $AB^{-1}=B^{-1}A$.
 \end{exm}
 \begin{ex}
-    Let $A,B\in \mathbb{M}_n(\mathbb{C})$ with $A\,P(B)=B$ for a polynomial $P$ with $P(0)\neq0$. Prove that $AB=BA$.
+    Let $A,B\in \mathbb{M}_n(\mathbb{C})$ with $A\,P(B)=B$ for a polynomial $P$ with $P(0)\nneq0$. Prove that $AB=BA$.
 \end{ex}
 \begin{ex}[\cite{Z3}*{Ex 2.4.9}]
     Assuming that all inverses below exist, show that
@@ -741,7 +795,7 @@ Let $A,B\in \mathbb{M}_n(\mathbb{C})$ both of them being hermitian, then $[A,B]$
     Let $A$ be a square matrix and $ k $ a positive integer with $ kA^{k+1}=(k+1)A^k $. Prove that $ A-I $ is invertible and express its inverse in terms of $A$.
 \end{ex}
 \begin{ex}[\cite{GA17}*{Ex 281}]
-    Let $ A\in\mathbb{M}_n(\mathbb{F}) $ be invertible and $ B=XY $, where $X\in\mathbb{M}_{n\times1}(\mathbb{F})$ and $Y\in\mathbb{M}_{1\times n}(\mathbb{F})$. Prove that $A+B$ is invertible if and only if $a=YA^{-1}X\neq -1$, and that then
+    Let $ A\in\mathbb{M}_n(\mathbb{F}) $ be invertible and $ B=XY $, where $X\in\mathbb{M}_{n\times1}(\mathbb{F})$ and $Y\in\mathbb{M}_{1\times n}(\mathbb{F})$. Prove that $A+B$ is invertible if and only if $a=YA^{-1}X\nneq -1$, and that then
     \[(A+B)^{-1}=A^{-1}-\frac{1}{a+1}A^{-1}BA^{-1}.\]
 \end{ex}
 \begin{exm}
@@ -750,9 +804,7 @@ Let $A,B\in \mathbb{M}_n(\mathbb{C})$ both of them being hermitian, then $[A,B]$
 \begin{ex}[\cite{GA17}*{Ex 283}]
     Let $A,B$ be square matrices with $ AB-B^2A^2=I $ and $ A^3+B^3=O $. Prove that $ BA-A^2B^2=I $.
 \end{ex}
-\begin{ex}
-    Let $A,B\in \mathbb{M}_n(\mathbb{R})$ be symmetric with non-negative eigenvalues. Prove that $A^3+B^3=(A+B)^3$ if and only if $AB=O$.
-\end{ex}
+
 
 \newpage
 \section{Trace and Determinant}
@@ -821,10 +873,10 @@ The following properties are the most useful.
         \item $\det(A)\in \mathbb{F}$,
         \item $\det(\lambda A)=\lambda^n \det(A)$,
         \item $\det(AB)=\det(A)\det(B)$,
-        \item $A \in \mathrm{GL}(n,\mathbb{F}) \iff \det(A)\neq 0$, and then $\det(A^{-1})={1}/{\det(A)}$,
+        \item $A \in \mathrm{GL}(n,\mathbb{F}) \iff \det(A)\nneq 0$, and then $\det(A^{-1})={1}/{\det(A)}$,
         \item $\det(A^{T})=\det(A)$,
         \item if $A\in \mathbb{M}_{n}(\mathbb{C})$ then $\det(\overline{A})=\overline{\det(A)}$,
-        \item $\det(A)=\sum_{\sigma \in S_n}\epsilon(\sigma)\prod_{i=1}^n a_{i,\sigma(i)}$ \textup{(Leibniz formula)}.
+        \item $\det(A)=\sum\limits_{\sigma \in S_n}\varepsilon(\sigma)\prod\limits_{i=1}^n a_{i,\sigma(i)}$ \textup{(Leibniz formula)}.
     \end{itemize}
 \end{prop}
 \begin{remark}
@@ -841,7 +893,7 @@ The following properties are the most useful.
 \begin{prop}
     For $A,B\in \mathbb{M}_n(\mathbb{F})$ with $n\geq 2$:
     \begin{itemize}
-        \item $A\adj(A)=\adj(A)A=\det(A)I$, so $A^{-1} = \frac{1}{\det(A)}\adj(A)$ when $\det(A)\neq 0$,
+        \item $A\adj(A)=\adj(A)A=\det(A)I$, so $A^{-1} = \frac{1}{\det(A)}\adj(A)$ when $\det(A)\nneq 0$,
         \item $\det(\adj(A))=\det(A)^{n-1}$,
         \item $\adj(AB)=\adj(B)\adj(A)$.
     \end{itemize}
@@ -868,7 +920,7 @@ The following properties are the most useful.
     \end{bmatrix}=\prod_{1\leq i < j \leq n} (x_j-x_i).\]
 \end{prop}
 \begin{prop}[Cauchy determinant]
-    Let $A=\big(\frac{1}{x_i-y_j}\big)_{i,j}$ with $x_i\neq y_j$ for all $i,j$. Then
+    Let $A=\big(\frac{1}{x_i-y_j}\big)_{i,j}$ with $x_i\nneq y_j$ for all $i,j$. Then
     \[\det(A)=\frac{\prod_{1\leq j<i\leq n}(x_i-x_j)(y_j-y_i)}{\prod_{i=1}^n\prod_{j=1}^n(x_i-y_j)}.\]
 \end{prop}
 The special case $x_i-y_j=i+j-1$ (e.g.\ $x_i=i$, $y_j=1-j$) is the \emph{Hilbert matrix} $\big(\frac1{i+j-1}\big)_{i,j}$, closely related to Hilbert's inequality for sequences.
@@ -907,14 +959,14 @@ The special case $x_i-y_j=i+j-1$ (e.g.\ $x_i=i$, $y_j=1-j$) is the \emph{Hilbert
 \begin{exm}
     Let $A,B$ be square matrices. Prove that $ \Tr(AB)=\Tr(BA) $; hence $[A,B]$ always has trace $0$.
 \end{exm}
-\begin{ex}[*]
+\begin{exs}
     Let $\mathscr{C}=\langle [A,B] \double | \double A,B \in \mathbb{M}_n(\mathbb{C})\rangle$ be the span of all commutators. Prove that:
     \begin{itemize}
-        \item $\mathscr{C}$ is a subspace of $\mathbb{M}_n(\mathbb{C})$; compute its dimension.
+        \item $\mathscr{C}$ is a subspace of $\mathbb{M}_n(\mathbb{C})$, what is it's dimension?
         \item $\mathscr{C}=\Tr^{-1}(0)$. (So it is a manifold!)
-        \item \textup{(Shoda's theorem)*} Every matrix in $\mathscr{C}$ is a single commutator $[A,B]$.
+        \item \textup{(Shoda's theorem)} Every matrix in $\mathscr{C}$ is a single commutator $[A,B]$.
     \end{itemize}
-\end{ex}
+\end{exs}
 \begin{exm}
     Prove that similar matrices have the same trace.
 \end{exm}
@@ -931,7 +983,7 @@ The special case $x_i-y_j=i+j-1$ (e.g.\ $x_i=i$, $y_j=1-j$) is the \emph{Hilbert
     Let $A,B$ be square matrices. Prove or disprove: $ \det(A+B)=\det(A) + \det(B) $.
 \end{ex}
 \begin{exm}
-    Let $ A,B $ be invertible matrices of odd size. Prove that $ AB+BA \neq O $.
+    Let $ A,B $ be invertible matrices of odd size. Prove that $ AB+BA \nneq O $.
 \end{exm}
 \begin{ex}
     Let $ A,B $ be commuting real matrices. Prove that $ \det(A^2+B^2)\geq 0 $.
@@ -958,18 +1010,18 @@ The special case $x_i-y_j=i+j-1$ (e.g.\ $x_i=i$, $y_j=1-j$) is the \emph{Hilbert
 \begin{ex}[\cite{GA17}*{Ex 255}]
     Let $f:\mathbb{M}_{n}(\mathbb{R}) \to \mathbb{R}$ be linear. Prove that $f(X)=\Tr(XC)$ for some $C\in\mathbb{M}_n(\mathbb{R})$, and that if $f(XY)=f(YX)$ for all $X,Y$ then $C=\lambda I$.
 \end{ex}
-\begin{ex}[*]
+\begin{exs}
     For $\sigma \in S_n$ let $\nu(\sigma)$ be the number of fixed points of $\sigma$. Compute
     \[\sum_{\sigma \in S_n}\frac{\epsilon(\sigma)}{\nu(\sigma)+1}.\]
-\end{ex}
+\end{exs}
 \begin{ex}
     Let $A\in \mathbb{M}_n(\mathbb{Z})$ be invertible. Prove that $A^{-1}$ has integer entries if and only if $\det(A)=\pm1$.
 \end{ex}
 \begin{ex}
-    Let $A,P\in \mathbb{M}_n(\mathbb{Z})$ with $\det(P)\neq 0$ and $\det(A)=1$. Prove that some positive power of $B=P^{-1} A P$ has integer entries.
+    Let $A,P\in \mathbb{M}_n(\mathbb{Z})$ with $\det(P)\nneq 0$ and $\det(A)=1$. Prove that some positive power of $B=P^{-1} A P$ has integer entries.
 \end{ex}
-\begin{ex}
-    Let $p$ be a prime and $X_0,\ldots,X_{p-1}$ independent random variables with $X_i\sim \mathrm{Ber}(1/2)$, i.e.\ each is $0$ or $1$ with probability $1/2$. What is the probability that the circulant matrix
+\begin{exs}
+    Let $p$ be a prime and $X_0,\ldots,X_{p-1}$ independent random variables with $X_i\msim \mathrm{Ber}(1/2)$, i.e.\ each is $0$ or $1$ with probability $1/2$. What is the probability that the circulant matrix
     \[\begin{bmatrix}
     X_0 & X_1 & \cdots & X_{p-1}\\
     X_{p-1} & X_0 & \cdots & X_{p-2}\\
@@ -977,7 +1029,7 @@ The special case $x_i-y_j=i+j-1$ (e.g.\ $x_i=i$, $y_j=1-j$) is the \emph{Hilbert
     X_1 & X_2 & \cdots & X_0
     \end{bmatrix}\]
     is invertible?
-\end{ex}
+\end{exs}
 
 \newpage
 \section{Rank inequalities and subspace inclusions}
@@ -1031,7 +1083,7 @@ Sylvester's inequality is the case $B=I_k$ of Frobenius' inequality (with $A,B,C
 \begin{prop}
     If $A\in \mathbb{M}_n(\mathbb{C})$ satisfies $A^2=A$, then $\Tr(A)=\Rank(A)$.
 \end{prop}
-\begin{prop}
+\begin{prop}\label{RE}
     For $A,B\in \mathbb{M}_n(\mathbb{F})$, $\Rank(AB)=\Rank(B)-\dim(\Ker(A)\cap \mathrm{Im}(B))$.
 \end{prop}
 \begin{prop}
@@ -1066,11 +1118,11 @@ Matrices of rank one appear often in competitions, and they are mostly handled w
 \begin{prop}
     Every rank one matrix can be written as $vw^T$ for some non-zero column vectors $v,w$, and then $\Tr(vw^T)=w^Tv$.
 \end{prop}
-\begin{prop}
+\begin{prop}\label{R1}
     Every rank one matrix $A$ satisfies $A^2=\Tr(A) A$. Moreover:
     \begin{itemize}
         \item if $\Tr(A)=0$, then $A$ is nilpotent and similar to $E_{1,2}$, the matrix with a single $1$ in position $(1,2)$ and zeros elsewhere (in a suitable basis it sends $e_2\mapsto e_1$ and every other $e_i\mapsto 0$);
-        \item if $\Tr(A)\neq0$, then $A$ is diagonalizable with the single non-zero eigenvalue $\Tr(A)$.
+        \item if $\Tr(A)\nneq0$, then $A$ is diagonalizable with the single non-zero eigenvalue $\Tr(A)$.
     \end{itemize}
 \end{prop}
 \begin{remark}
@@ -1111,7 +1163,7 @@ Matrices of rank one appear often in competitions, and they are mostly handled w
     Let $A,B\in \mathbb{M}_n(\mathbb{C})$ with $A^*B=O$. Prove that $\Rank(A^*A+B^*B)\leq \Rank(AA^*+BB^*)$.
 \end{ex}
 \begin{ex}[SEEMOUS 2020 P3]
-    Let $n$ be a positive integer, $ k\in \mathbb{C}$ and $A\in \mathbb{M}_n(\mathbb{C})$ with $ \Tr(A) \neq 0 $ and
+    Let $n$ be a positive integer, $ k\in \mathbb{C}$ and $A\in \mathbb{M}_n(\mathbb{C})$ with $ \Tr(A) \nneq 0 $ and
     \[\Rank(A)+\Rank(\Tr(A)\cdot I-kA)=n.\]
     Find $\Rank(A)$.
 \end{ex}
@@ -1266,7 +1318,7 @@ This is the block version of the fact that the determinant of a triangular matri
     \end{bmatrix}.\]
     In particular $\det(M)=\det(X)\det(S)$ and $\Rank(M)=\Rank(X)+\Rank(S)$.
 \end{theorem}
-\begin{prop}
+\begin{prop}[Weinstein–Aronszajn identity]\label{WAI}
     Let $A \in \mathbb{M}_{n \times m}(\mathbb{F})$ and $B \in \mathbb{M}_{m \times n}(\mathbb{F})$. Then $\det(I_n -AB)=\det(I_m-BA)$.
 \end{prop}
 \begin{example}
@@ -1341,7 +1393,7 @@ With this in mind, try to solve some of the rank exercises of the previous secti
 \end{ex}
 \begin{ex}
     Let $A,B\in \mathbb{M}_n(\mathbb{C})$ with $A^2=A$ and $B^2=B$. Prove that $\Rank(A-BA)-\Rank(B-AB)=\Rank(A)-\Rank(B)$.
-    (Hint: $\Rank(XY)=\,?$)
+    (Hint: \ref{RE})
 \end{ex}
 \begin{ex}
     Let $A,B \in \mathbb{M}_n(\mathbb{F})$. Prove that $\det\begin{bmatrix}
@@ -1390,7 +1442,7 @@ An eigenvector spans a one-dimensional invariant subspace.
 \end{prop}
 A square matrix is diagonalizable exactly when $V$ is a direct sum of one-dimensional invariant subspaces, i.e.\ when $V$ has a basis of eigenvectors. Note also that an $n\times n$ matrix has at most $n$ eigenvalues. This is often used to pin down the eigenvalues: for example, if one shows that $\lambda$ an eigenvalue implies $\lambda^2$ an eigenvalue, then the eigenvalues lie among $0$ and roots of unity.
 \begin{example}
-    Let $F,G$ be endomorphisms of $\mathbb{R}^n$ and $a\neq 0$ a real number with $[F,G]=F\circ G-G\circ F=aF$. Show that
+    Let $F,G$ be endomorphisms of $\mathbb{R}^n$ and $a\nneq 0$ a real number with $[F,G]=F\circ G-G\circ F=aF$. Show that
     \begin{itemize}
         \item $F^k\circ G- G\circ F^k=akF^k$ for all $k\geq 1$;
         \item $F^k=O$ for some $k$.
@@ -1401,7 +1453,7 @@ A square matrix is diagonalizable exactly when $V$ is a direct sum of one-dimens
     \[F^k\circ G \circ F- G\circ F^{k+1}=akF^{k+1}.\]
     Since $G\circ F=F\circ G-aF$, the first term equals $F^k\circ(F\circ G-aF)=F^{k+1}\circ G-aF^{k+1}$, and substituting gives $F^{k+1}\circ G-G\circ F^{k+1}=a(k+1)F^{k+1}$.
 
-    For the second claim consider the linear map $L(X)=[X,G]$ on the finite dimensional space $\mathcal{L}(\mathbb{R}^n,\mathbb{R}^n)$. By the first claim $L(F^k)=akF^k$, so whenever $F^k\neq O$ the number $ak$ is an eigenvalue of $L$. These are pairwise distinct, and $L$ has only finitely many eigenvalues, so $F^k=O$ for some $k$.
+    For the second claim consider the linear map $L(X)=[X,G]$ on the finite dimensional space $\mathcal{L}(\mathbb{R}^n,\mathbb{R}^n)$. By the first claim $L(F^k)=akF^k$, so whenever $F^k\nneq O$ the number $ak$ is an eigenvalue of $L$. These are pairwise distinct, and $L$ has only finitely many eigenvalues, so $F^k=O$ for some $k$.
 \end{proof}
 The same argument shows that $[A,B]=A$ forces $A$ to be nilpotent.
 
@@ -1423,22 +1475,22 @@ Some useful properties of the characteristic polynomial:
 \begin{itemize}
     \item if $A$ has entries in $\mathbb{F}$ then $ \chi_A(x)\in \mathbb{F}[x] $;
     \item $ \chi_A(0)=\det(A) $;
-    \item if $A\sim B$ then $ \chi_A=\chi_B $;
+    \item if $A\msim B$ then $ \chi_A=\chi_B $;
     \item if $\chi_A$ has no repeated roots then $A$ is diagonalizable.
 \end{itemize}
 \begin{remark}
-    For $ A \in \mathbb{M}_{n}(\mathbb{F})$ consider $ I_A=\{P\in \mathbb{F}[x] \double|\double P(A)=O\} $. It contains $\chi_A$ by Cayley--Hamilton, and it is an ideal of $\mathbb{F}[x]$. Since $\mathbb{F}[x]$ is a principal ideal domain, $I_A=\langle m_A\rangle$ for a unique monic polynomial $m_A$, the non-zero element of $I_A$ of least degree. It is called \emph{the minimal polynomial} of $A$.
+    For $ A \in \mathbb{M}_{n}(\mathbb{F})$ consider $ I_A=\{P\in \mathbb{F}[x] \double|\double P(A)=O\} $. It contains $\chi_A$ by Cayley--Hamilton, and it is an ideal of $\mathbb{F}[x]$. Since $\mathbb{F}[x]$ is a principal ideal domain, $I_A=(m_A)$ for a unique monic polynomial $m_A$, the non-zero element of $I_A$ of least degree. It is called \emph{the minimal polynomial} of $A$.
 \end{remark}
 Some properties of the minimal polynomial:
 \begin{itemize}
-    \item if $P(A)=O$ then $m_A\mid P$; in particular $m_A\mid \chi_A$;
+    \item if $P(A)=O$ then $m_A\divides P$; in particular $m_A\divides \chi_A$;
     \item every eigenvalue of $A$ is a root of $m_A$;
     \item $A$ is diagonalizable if and only if $m_A$ splits with no repeated roots; in particular, if $m_A$ has a repeated root then $A$ is not diagonalizable;
     \item $m_A\in \mathbb{F}[x]$.
 \end{itemize}
 The last property means that if $A$ is real or rational, so is its minimal polynomial; we will see applications in the exercises.
 \begin{theorem}
-    Let $A\in \mathbb{M}_n(\mathbb{C})$ and $P$ a polynomial with $P(A)=O$. If $P=RQ$ with $\gcd(R,Q)=1$, then $V=\Ker(Q(A)) \oplus \Ker(R(A))$.
+    Let $A\in \mathbb{M}_n(\mathbb{C})$ and $p(x)\in \mathbb{C}[x]$ a polynomial with $p(A)=O$. If $p(x)=r(x)q(x)$ with $\gcd(r(x),q(x))=1$, then $V=\Ker(r(A)) \oplus \Ker(q(A))$.
 \end{theorem}
 This allows us to split up our space as kernels of factors of the minimal polynomial, for example if $m_A(x)=(x-1)^3(x-2)(x-5)^2$ then we may break up our space as $\ker((A-I)^3)\bigoplus \ker(A-2I) \bigoplus \ker((A-5I)^2)$, so every vector is the sum of generalized eigenvectors.
 This will allow us to excuse the following.
@@ -1464,7 +1516,7 @@ Not every matrix is diagonalizable, i.e.\ there may not be enough eigenvectors t
     \end{bmatrix}.\]
 \end{example}
 \begin{definition}
-    A \emph{generalized eigenvector} of degree $m$ of $A$, for the eigenvalue $\lambda$, is a vector $v$ with $(A-\lambda I)^mv=0$ but $(A-\lambda I)^{m-1}v\neq 0$.
+    A \emph{generalized eigenvector} of degree $m$ of $A$, for the eigenvalue $\lambda$, is a vector $v$ with $(A-\lambda I)^mv=0$ but $(A-\lambda I)^{m-1}v\nneq 0$.
 \end{definition}
 \begin{theorem}[Jordan canonical form]
     Let $A\in\mathbb{M}_n(\mathbb{C})$ (or any $A$ whose characteristic polynomial splits) with minimal polynomial $m_A(x)=\prod_i(x-a_i)^{n_i}$, the $a_i$ distinct. Then $A$ is similar to a block diagonal matrix
@@ -1508,7 +1560,8 @@ The Jordan form also gives a non-algebraic description of the minimal polynomial
 \newpage
 \subsection{Exercises}
 \begin{ext}
-    Let $A,B\in \mathbb{M}_n(\mathbb{C})$. Prove that $AB$ and $BA$ have the same characteristic polynomial.
+    Let $A,B\in \mathbb{M}_n(\mathbb{C})$. Prove that $AB$ and $BA$ have the same characteristic polynomial.\\
+    (Hint: \ref{WAI})
 \end{ext}
 \begin{ext}
     Find $A,B\in\mathbb{M}_n(\mathbb{C})$ such that $AB$ and $BA$ have:
@@ -1519,28 +1572,28 @@ The Jordan form also gives a non-algebraic description of the minimal polynomial
     \end{itemize}
 \end{ext}
 \begin{exm}
-   Let $A\in\mathbb{M}_n(\mathbb{C})$. Prove that $\det(A)$ is the product of the eigenvalues (counting multiplicity) of $A$ and $\tr(A)$ is their sum.
+   Let $A\in\mathbb{M}_n(\mathbb{C})$. Prove that $\det(A)$ is the product of the eigenvalues (counting multiplicity) of $A$ and $\Tr(A)$ is their sum.
 \end{exm}
 \begin{exm}
     Let $A\in\mathbb{M}_n(\mathbb{C})$. Apply the vieta formulas on the characteristic polynomial of $A$. Prove the identity $B^2=\tr(B)B-I\det(B)$ for $B\in \mathbb{M}_2(\mathbb{C})$.
 \end{exm}
 \begin{ext}
-    Let $A,B\in\mathbb{M}_n(\mathbb{C})$. Prove that if $A\sim B$ then they have the same Jordan decomposition, meaing that they share eigenvalues i.e. $\sigma(A)=\sigma(B)$. 
+    Let $A,B\in\mathbb{M}_n(\mathbb{C})$. Prove that if $A\msim B$ then they have the same Jordan decomposition, meaing that they share eigenvalues i.e. $\sigma(A)=\sigma(B)$. 
 \end{ext}
-\begin{ex}
-    Let $p$ be prime. Can there be a non zero matrix $A$ in $\mathbb{M}_{p-1}(\mathbb{Q})$ with $A^p=A$ and $\tr(A)=0$?
-\end{ex}
+\begin{ext}
+    Let $p$ be an odd prime. Can there be a non zero matrix $A$ in $\mathbb{M}_{p-1}(\mathbb{Q})$ with $A^p=A$ and $\tr(A)=0$?
+\end{ext}
 \begin{ext}\label{P}
-    Let $p$ be an odd prime. Let $A\in\mathbb{M}_p(\mathbb{Q})$ such that $\det(A^p+I)=0$ and $\det(A+I)\neq 0$. Prove that $\tr(A)$ is an eigenvalue of $A+I$.
+    Let $p$ be an odd prime. Let $A\in\mathbb{M}_p(\mathbb{Q})$ such that $\det(A^p+I)=0$ and $\det(A+I)\nneq 0$. Prove that $\tr(A)$ is an eigenvalue of $A+I$.
 \end{ext}
 \begin{ex}
     Let $A,B \in \mathbb{M}_n(\mathbb{C})$ have the same characteristic polynomial. Must they be similar? What if they have the same minimal polynomial?
 \end{ex}
 \begin{exm}
-    Is there a real square matrix $M$ of odd size with $M^2+I=O$? What about $M^2+M+I=O$?
+    Does there exist a matrix $A\in \mathbb{M}_{2n+1}(\mathmbox{R})$ such that $A^2+I=O$? What about $A^2+A+I=O$, extend this to all quadratic polynomials with negative discriminant.
 \end{exm}
 \begin{exm}
-    Prove the proposition on rank one matrices given in the section on rank.
+    Prove \ref{R1}.
 \end{exm}
 \begin{exm}
     Let $A\in \mathbb{M}_n(\mathbb{C})$ with $A^2=A$. Prove that $\Rank(A)=\Tr(A)$.
@@ -1549,18 +1602,24 @@ The Jordan form also gives a non-algebraic description of the minimal polynomial
     Let $\mathscr{G}$ be a finite multiplicative subgroup of $\mathrm{GL}(n,\mathbb{C})$ and $S=\sum_{M\in \mathscr{G}} M$. Prove that if $\Tr(S)=0$ then $S=O$.
 \end{ex}
 \begin{exm}
-    Let $A,B \in \mathbb{M}_n(\mathbb{C})$ with $AB-BA=A$. Prove that all eigenvalues of $A$ are $0$.
-    What do its characteristic and minimal polynomials look like?
-    (Hint: Newton's identities or Jacobson's lemma [\ref{Jacks}] )
+    Let $A\in \mathbb{M}_n(\mathbb{C})$, prove that if $\Tr(A^{k+i})=0$ for $i\in \{0,\dots,n-1 \}$ then $A$ is nilpotent.\\
+    (Hint: \href{https://en.wikipedia.org/wiki/Newton%27s_identities}{Newton's identities})
 \end{exm}
+\begin{exm}
+    Prove \ref{Jacks}.
+\end{exm}
+\begin{ex}
+    Let $A,B \in \mathbb{M}_n(\mathbb{C})$ with $AB-BA=A$. Prove that all eigenvalues of $A$ are $0$.
+    What does $A$'s characteristic and minimal polynomial look like?
+\end{ex}
 \begin{ex}[SEEMOUS 2023 P1]
-    Let $A,B \in \mathbb{M}_n(\mathbb{C})$ with $A=AB-BA+A^2B-2ABA+BA^2+A^2BA-ABA^2$. Prove that $\det(A)=0$.
+    Let $A,B \in \mathbb{M}_n(\mathbb{C})$ with $A=AB-BA+A^2B-2ABA+BA^2+A^2BA-ABA^2$. Prove that $\det(A)=0$. (As a challenge show that $A$ is nilpotent).
 \end{ex}
 \begin{ext}
-    Let $A\in \mathbb{M}_n(\mathbb{C})$. Prove that $A^T \sim A$.
+    Let $A\in \mathbb{M}_n(\mathbb{C})$. Prove that $A^T \thicksim A$, moreover they are unitarily simmilar.
 \end{ext}
-\begin{ex}
-    Let $A,B\in \mathbb{M}_n(\mathbb{C})$ and $f:\mathbb{M}_n(\mathbb{C}) \to \mathbb{M}_n(\mathbb{C})$, $f(X)=AX-XB$. Prove that $f$ is an isomorphism if and only if $A$ and $B$ have no common eigenvalue.
+\begin{ex}[Sylvester Mapping]
+    Let $A,B\in \mathbb{M}_n(\mathbb{C})$ and $f:\mathbb{M}_n(\mathbb{C}) \to \mathbb{M}_n(\mathbb{C})$, $f(X)=AX-XB$. Prove that $f$ is an isomorphism if and only if $A$ and $B$ have no common eigenvalue i.e. $\sigma(A)\cap \sigma(B)=\emptyset$
 \end{ex}
 \begin{ex}
     Use the Jordan form to describe the matrices of size $2,3,4,5$ annihilated by $x^3+1$, and those annihilated by $x^4+1$.
@@ -1570,7 +1629,7 @@ The Jordan form also gives a non-algebraic description of the minimal polynomial
     Prove that $\Rank(A-I)+\Rank(A-\zeta I)+\cdots+\Rank(A-\zeta^{m-1}I)=n(m-1)$.
 \end{ex}
 \begin{ex}
-    Let $A,B,C,D\in \mathbb{M}_n(\mathbb{C})$ with $\det(AC)\neq0$ and $A^kB=C^kD$ for all $k\geq 1$. Prove that $B=D$.
+    Let $A,B,C,D\in \mathbb{M}_n(\mathbb{C})$ with $\det(AC)\nneq0$ and $A^kB=C^kD$ for all $k\geq 1$. Prove that $B=D$.
 \end{ex}
 \begin{ext}
     Let $A$ be a matrix with non-zero trace. Prove that $A^2=\Tr(A) A$ if and only if $\Rank(A)=1$.
@@ -1646,7 +1705,7 @@ This is a consequence of Newton's identities, and it shows that if $\Tr(A^i)=0$ 
     If $A_1,\ldots,A_k\in\mathbb{M}_n(\mathbb{C})$ pairwise commute, there is a unitary $U$ such that every $U^{*} A_i U$ is upper triangular.
 \end{theorem}
 \begin{theorem}[Simultaneous Unitary Diagonalization]
-    If $A_1,\ldots,A_k\in\mathbb{M}_n(\mathbb{C})$ are pairwise commuting and each is unitarily diagonalizable (i.e.\ normal), there is a unitary $U$ such that every $U^{*} A_i U$ is diagonal.
+    If $A_1,\ldots,A_k\in\mathbb{M}_n(\mathbb{C})$ are pairwise commuting and each is unitarily diagonalizable (i.e.\ normal), there is a unitary $U$ such that every $U^* A_i U$ is diagonal.
 \end{theorem}
 It is worth taking a minute to play with eigenvectors under the assumption of commutativity: if $AB=BA$, then $B$ maps each eigenspace of $A$ into itself.
 \begin{prop}[Laffey's theorem*]
@@ -1656,7 +1715,7 @@ This does not generalize directly to more than two matrices and is included only
 
 \subsection{Exercises}
 \begin{ex}
-    Let $A\in \mathbb{M}_n(\mathbb{C})$. Prove that there is a unitary $U$ such that $A=U^*LU$ with $L$ lower triangular, whose diagonal entries are the eigenvalues of $A$.
+    Let $A\in \mathbb{M}_n(\mathbb{C})$. Prove that there is a unitary $U$ such that $A=U^* LU$ with $L$ lower triangular, whose diagonal entries are the eigenvalues of $A$.
 \end{ex}
 
 \newpage
@@ -1665,7 +1724,7 @@ This does not generalize directly to more than two matrices and is included only
     Let $A\in\mathbb{M}_n(\mathbb{C})$ be normal. Then $A$ is unitarily diagonalizable: there is $U$ with $U^*U=I$ and $U^*AU=D$, where $D$ is diagonal with the eigenvalues of $A$ on the diagonal.
 \end{theorem}
 \begin{prop}
-    For $A\in \mathbb{M}_n(\mathbb{C})$ the matrix $A^*A$ is Hermitian, hence unitarily diagonalizable, and its eigenvalues are real and non-negative: if $A^*Ax=\lambda x$ with $x\neq0$, then $\norm{Ax}^2=x^*A^*Ax=\lambda\norm{x}^2$, so $\lambda = \norm{Ax}^2/\norm{x}^2\geq0$.
+    For $A\in \mathbb{M}_n(\mathbb{C})$ the matrix $A^*A$ is Hermitian, hence unitarily diagonalizable, and its eigenvalues are real and non-negative: if $A^*Ax=\lambda x$ with $x\nneq0$, then $\norm{Ax}^2=x^*A^*Ax=\lambda\norm{x}^2$, so $\lambda = \norm{Ax}^2/\norm{x}^2\geq0$.
 \end{prop}
 \begin{theorem}[Real Spectral Theorem]
     Let $A\in\mathbb{M}_n(\mathbb{R})$ be symmetric. Then $A$ is symmetrically diagonalizable: there is a $U\in\mathbb{M}_n(\mathbb{R})$ such that $U^TU=I$ and  $U^TAU=D$, where $D$ is diagonal with the real eigenvalues of $A$ on the diagonal.
@@ -1745,6 +1804,9 @@ Let $A\in \mathbb{M}_n(\mathbb{R})$ show that there is a real vector $x$ such th
 \begin{ex}
     Let $A\in \mathbb{M}_n(\mathbb{C})$ if $x^TAx=0$ for all $x$ is $A$ the zero matrix, what about if $x^*Ax=0$ for all $x$?
 \end{ex}
+\begin{ex}
+    Let $A,B\in \mathbb{M}_n(\mathbb{R})$ be symmetric with non-negative eigenvalues. Prove that $A^3+B^3=(A+B)^3$ if and only if $AB=O$.
+\end{ex}
 \newpage
 \section{Matrix Norms and Inner-Products}
 \begin{definition}
@@ -1762,7 +1824,7 @@ Let $A\in \mathbb{M}_n(\mathbb{R})$ show that there is a real vector $x$ such th
 For the standard inner product on $\mathbb{R}^n$ this is the usual Euclidean length of a vector.
 \begin{definition}
     Let $X,Y$ be normed spaces over $\mathbb{C}$. The \emph{operator norm} of a linear map $f:X\to Y$ is
-    \[\norm{f}=\sup_{\norm{x}_X=1}\norm{f(x)}_Y=\sup_{x\neq 0} \frac{\norm{f(x)}_Y}{\norm{x}_X}.\]
+    \[\norm{f}=\sup_{\norm{x}_X=1}\norm{f(x)}_Y=\sup_{x\nneq 0} \frac{\norm{f(x)}_Y}{\norm{x}_X}.\]
     Operator norms are always submultiplicative.
 \end{definition}
 \begin{remark}
@@ -1812,6 +1874,7 @@ For the standard inner product on $\mathbb{R}^n$ this is the usual Euclidean len
 \begin{ex}
     Prove \ref{Shur's Ineq}.
 \end{ex}
+
 \newpage
 \section{General ideas and problems}
 Here we provide solutions to some of the proposed problems that may use a combination of the techniques we mentioned so far.
@@ -1826,7 +1889,7 @@ Here we provide solutions to some of the proposed problems that may use a combin
 \end{example}
 \begin{example}
     Exercise \ref{S24P4}\\
-    Firstly forget that $A$ is a matrix and work with a number $\lambda$ (later it will be an eigenvalue). The equation becomes $\lambda^k\overline{\lambda}=\lambda$. If $\lambda\neq0$ this gives $\lambda^{k-2}|\lambda|^2=1$; taking absolute values, $|\lambda|=1$, and then $\lambda^{k-2}=1$. We want this to force $\lambda$ to be real, i.e.\ $\lambda=\overline{\lambda}$.
+    Firstly forget that $A$ is a matrix and work with a number $\lambda$ (later it will be an eigenvalue). The equation becomes $\lambda^k\overline{\lambda}=\lambda$. If $\lambda\nneq0$ this gives $\lambda^{k-2}|\lambda|^2=1$; taking absolute values, $|\lambda|=1$, and then $\lambda^{k-2}=1$. We want this to force $\lambda$ to be real, i.e.\ $\lambda=\overline{\lambda}$.
     \begin{itemize}
         \item $k=1$: $\lambda^{-1}=1$, so $\lambda=1$ is real.
         \item $k=2$: $\lambda|\lambda|^2=\lambda$ holds for \emph{every} $\lambda$ with $|\lambda|=1$, so we may take $\lambda$ non-real.
@@ -1862,7 +1925,7 @@ Here we provide solutions to some of the proposed problems that may use a combin
     \[XY=I+\tfrac{4}{3}C,\qquad YX=I-\tfrac{2}{3}C.\]
     Eliminating $C$ gives $XY+2YX=3I$, and also $XY-YX=2C$ and $A^2-B^2=\frac12(XY+YX)$.
 
-    Now use that $XY$ and $YX$ have the same eigenvalues. If $YXv=\lambda v$ with $v\neq0$, then $XYv=(3-2\lambda)v$, so $3-2\lambda$ is an eigenvalue of $XY$, hence of $YX$. Iterating, $1+(-2)^m(\lambda-1)$ is an eigenvalue of $YX$ for every $m$; since there are only finitely many eigenvalues, $\lambda=1$. So all eigenvalues of $YX$ (and of $XY$) are $1$, and $\det(A-B)\det(A+B)=\det(XY)=1$.
+    Now use that $XY$ and $YX$ have the same eigenvalues. If $YXv=\lambda v$ with $v\nneq0$, then $XYv=(3-2\lambda)v$, so $3-2\lambda$ is an eigenvalue of $XY$, hence of $YX$. Iterating, $1+(-2)^m(\lambda-1)$ is an eigenvalue of $YX$ for every $m$; since there are only finitely many eigenvalues, $\lambda=1$. So all eigenvalues of $YX$ (and of $XY$) are $1$, and $\det(A-B)\det(A+B)=\det(XY)=1$.
 
     Since $XY=3I-2YX$ is a polynomial in $YX$, a basis that makes $YX$ upper triangular (e.g.\ its Jordan basis) also makes $XY$ upper triangular, both with $1$'s on the diagonal. For instance, if
     \[YX= \begin{bmatrix}
@@ -1887,7 +1950,7 @@ Here we provide solutions to some of the proposed problems that may use a combin
 
 \end{example}
 \begin{example}Exercise \ref{P}\\
-    Since $\det(A^p+I)$ is zero we get that we must have an eigenvalue such that $\zeta^p+1=$ but $\zeta+1\neq 0$. Since the matrix is over $\mathbb{Q}$
+    Since $\det(A^p+I)$ is zero we get that we must have an eigenvalue such that $\zeta^p+1=$ but $\zeta+1\nneq 0$. Since the matrix is over $\mathbb{Q}$
      both it's characteristic and minimal polynomials are over $\mathbb{Q}$ considering the dimension is $p$ we argue that $\Phi_{2p}(x)=\Phi_p(-x)| m_A(x)$ so this implies that amongst the $p$ possible eigenvalues of $A$
       $p-1$ of them are the non-real roots of $\Phi_p(-x)$, denote as $\lambda$ the other eigenvalue of $A$, we know that $\tr(A)=\lambda + \sum\limits_{\Phi_p(\zeta)=0} \zeta=\lambda+1$ by Vieta's formulas. All that is left is to invoke the spectral 
       mapping theorem to argue that $\lambda + 1$ is an eigenvalue of $A+I$.
@@ -1972,14 +2035,14 @@ Notice that this gives us a quick way of calculating inner products with respect
 All rings are commutative with $1$.
  
 \begin{definition}
-An \emph{integral domain} is a ring with $1\neq0$ and no zero divisors ($ab=0\Rightarrow a=0$ or $b=0$).
+An \emph{integral domain} is a ring with $1\nneq0$ and no zero divisors ($ab=0\Rightarrow a=0$ or $b=0$).
 A \emph{field} is a ring in which every nonzero element is a unit.
 An \emph{ideal} $I\subseteq R$ is an additive subgroup with $RI\subseteq I$; it is \emph{principal} if $I=(a)=aR$.
 A proper ideal $M$ is \emph{maximal} if no ideal lies strictly between $M$ and $R$.
 \end{definition}
  
 \begin{theorem}
-For an ideal $I\neq R$: \ $I$ is maximal $\iff$ $R/I$ is a field.
+For an ideal $I\nneq R$: \ $I$ is maximal $\iff$ $R/I$ is a field.
 \end{theorem}
  
 \subsection*{PIDs and Euclidean domains}
@@ -1987,19 +2050,19 @@ For an ideal $I\neq R$: \ $I$ is maximal $\iff$ $R/I$ is a field.
 \begin{definition}
 A \emph{PID} is an integral domain in which every ideal is principal.
 A \emph{Euclidean domain} is an integral domain with a map $N:R\setminus\{0\}\to\mathbb{Z}_{\ge0}$ such that
-for all $a$ and $b\neq0$ there are $q,r$ with $a=bq+r$ and $r=0$ or $N(r)<N(b)$.
+for all $a$ and $b\nneq0$ there are $q,r$ with $a=bq+r$ and $r=0$ or $N(r)<N(b)$.
 \end{definition}
  
 \begin{theorem}
 Every Euclidean domain is a PID.
 \end{theorem}
 \begin{proof}
-Given an ideal $I\neq0$, pick $b\in I\setminus\{0\}$ with $N(b)$ minimal. For $a\in I$, write $a=bq+r$;
+Given an ideal $I\nneq0$, pick $b\in I\setminus\{0\}$ with $N(b)$ minimal. For $a\in I$, write $a=bq+r$;
 then $r\in I$, so minimality forces $r=0$. Hence $I=(b)$.
 \end{proof}
  
 \begin{theorem}[{$\mathbb{F}[x]$ is a PID}]
-Let $\mathbb{F}$ be a field. For $f,g\in \mathbb{F}[x]$, $g\neq0$, there are unique $q,r$ with $f=gq+r$, $r=0$ or $\deg r<\deg g$.
+Let $\mathbb{F}$ be a field. For $f,g\in \mathbb{F}[x]$, $g\nneq0$, there are unique $q,r$ with $f=gq+r$, $r=0$ or $\deg r<\deg g$.
 Hence $\mathbb{F}[x]$ is Euclidean with $N=\deg$, and so a PID: every nonzero ideal is generated by any of its
 elements of least degree.
 \end{theorem}
@@ -2048,10 +2111,10 @@ $\mathbb{Q}$ have distinct roots. Also $\gcd(x^m-1,x^n-1)=x^{\gcd(m,n)}-1$.
 Let $f=a_nx^n+\dots+a_0\in\mathbb{Z}[x]$.
 \begin{enumerate}
   \item \emph{Gauss:} if $f$ factors in $\mathbb{Q}[x]$, it factors in $\mathbb{Z}[x]$ with factors of the same degrees.
-  \item \emph{Rational roots:} a root $p/q$ in lowest terms has $p\mid a_0$, $q\mid a_n$.
+  \item \emph{Rational roots:} a root $p/q$ in lowest terms has $p\divides a_0$, $q\divides a_n$.
         For $\deg f\le3$, irreducible $\iff$ no rational root.
-  \item \emph{Eisenstein:} if a prime $p$ divides $a_0,\dots,a_{n-1}$, $p\nmid a_n$, $p^2\nmid a_0$, then $f$ is irreducible.
-  \item \emph{Mod $p$:} if $p\nmid a_n$ and $\bar f$ is irreducible in $\mathbb{F}_p[x]$, then $f$ is irreducible.
+  \item \emph{Eisenstein:} if a prime $p$ divides $a_0,\dots,a_{n-1}$, $p\ndivides a_n$, $p^2\ndivides a_0$, then $f$ is irreducible.
+  \item \emph{Mod $p$:} if $p\ndivides a_n$ and $\bar f$ is irreducible in $\mathbb{F}_p[x]$, then $f$ is irreducible.
   \item \emph{Shift:} $f(x)$ is irreducible $\iff$ $f(x+c)$ is irreducible.
 \end{enumerate}
 \end{theorem}
@@ -2071,19 +2134,19 @@ The roots of $\Phi_n$ are the \emph{primitive} $n$-th roots of unity, i.e.\ thos
  
 \begin{theorem}
 \begin{enumerate}
-  \item $x^n-1=\prod_{d\mid n}\Phi_d(x)$, hence $n=\sum_{d\mid n}\varphi(d)$.
-  \item $\Phi_n\in\mathbb{Z}[x]$ and is monic (induction on $n$, dividing $x^n-1$ by the monic $\prod_{d\mid n,\,d<n}\Phi_d$).
-  \item $\Phi_n(x)=\prod_{d\mid n}\bigl(x^d-1\bigr)^{\mu(n/d)}$ (M\"obius inversion).
+  \item $x^n-1=\prod_{d\divides n}\Phi_d(x)$, hence $n=\sum_{d\divides n}\varphi(d)$.
+  \item $\Phi_n\in\mathbb{Z}[x]$ and is monic (induction on $n$, dividing $x^n-1$ by the monic $\prod_{d\divides n,\,d<n}\Phi_d$).
+  \item $\Phi_n(x)=\prod_{d\divides n}\bigl(x^d-1\bigr)^{\mu(n/d)}$ (M\"obius inversion).
   \item $\Phi_n$ is irreducible over $\mathbb{Q}$, so it is the minimal polynomial of every primitive $n$-th root
         of unity.
 \end{enumerate}
 \end{theorem}
 \begin{proof}[Idea of (4)]
-Let $\zeta$ be a primitive root with minimal polynomial $f\mid\Phi_n$, and $p\nmid n$ a prime.
+Let $\zeta$ be a primitive root with minimal polynomial $f\divides\Phi_n$, and $p\ndivides n$ a prime.
 If $\zeta^p$ were not a root of $f$, then $f(x)$ and $g(x^p)$ would share the root $\zeta$, where $g$ is
-the minimal polynomial of $\zeta^p$; so $f\mid g(x^p)$. Mod $p$, $g(x^p)\equiv g(x)^p$, so $\bar f$ and $\bar g$ share
+the minimal polynomial of $\zeta^p$; so $f\divides g(x^p)$. Mod $p$, $g(x^p)\equiv g(x)^p$, so $\bar f$ and $\bar g$ share
 a factor, and $x^n-1$ would have a repeated root in $\overline{\mathbb{F}}_p$. This is impossible, since
-$\gcd(x^n-1,nx^{n-1})=1$ in $\mathbb{F}_p[x]$. So $f(\zeta^p)=0$ for all $p\nmid n$; iterating gives $f(\zeta^k)=0$ for all
+$\gcd(x^n-1,nx^{n-1})=1$ in $\mathbb{F}_p[x]$. So $f(\zeta^p)=0$ for all $p\ndivides n$; iterating gives $f(\zeta^k)=0$ for all
 $\gcd(k,n)=1$, so $f=\Phi_n$.
 \end{proof}
  
@@ -2091,7 +2154,7 @@ $\gcd(k,n)=1$, so $f=\Phi_n$.
 Let $p$ be prime and $n\ge1$.
 \begin{itemize}
   \item $\Phi_p(x)=x^{p-1}+\dots+x+1$ \ and \ $\Phi_{p^k}(x)=\Phi_p\bigl(x^{p^{k-1}}\bigr)$.
-  \item $\Phi_{pn}(x)=\Phi_n(x^p)$ if $p\mid n$, \ and \ $\Phi_{pn}(x)=\Phi_n(x^p)/\Phi_n(x)$ if $p\nmid n$.
+  \item $\Phi_{pn}(x)=\Phi_n(x^p)$ if $p\divides n$, \ and \ $\Phi_{pn}(x)=\Phi_n(x^p)/\Phi_n(x)$ if $p\ndivides n$.
   \item $\Phi_{2n}(x)=\Phi_n(-x)$ for odd $n>1$.
   \item For $n\ge2$: $\Phi_n(0)=1$ and $\Phi_n$ is palindromic, $x^{\varphi(n)}\Phi_n(1/x)=\Phi_n(x)$.
   \item $\Phi_n(1)=p$ if $n=p^k$, and $\Phi_n(1)=1$ if $n$ has two or more distinct prime factors.
@@ -2104,13 +2167,13 @@ or, by the rules, $\Phi_{12}(x)=\Phi_6(x^2)=x^4-x^2+1$.
 \end{example}
  
 \paragraph{Link to matrices.}
-If $A\in\mathbb{M}_k(\mathbb{F})$ satisfies $A^n=I$, then $m_A\mid x^n-1$.
+If $A\in\mathbb{M}_k(\mathbb{F})$ satisfies $A^n=I$, then $m_A\divides x^n-1$.
 \begin{itemize}
   \item Over $\mathbb{C}$: $x^n-1$ has distinct roots, so $A$ is diagonalizable with eigenvalues $n$-th roots of unity.
-  \item Over $\mathbb{Q}$: $m_A$ is a product of distinct $\Phi_d$ with $d\mid n$, and the characteristic
-        polynomial is a product of (possibly repeated) $\Phi_d$, $d\mid n$.
-  \item The order of $A$ is $\operatorname{lcm}\{d:\Phi_d\mid m_A\}$. For example, if $A^p=I$ with $p$ prime
-        and $A\neq I$, then $\Phi_p\mid m_A$, so $p-1\le k$.
+  \item Over $\mathbb{Q}$: $m_A$ is a product of distinct $\Phi_d$ with $d\divides n$, and the characteristic
+        polynomial is a product of (possibly repeated) $\Phi_d$, $d\divides n$.
+  \item The order of $A$ is $\operatorname{lcm}\{d:\Phi_d\divides m_A\}$. For example, if $A^p=I$ with $p$ prime
+        and $A\nneq I$, then $\Phi_p\divides m_A$, so $p-1\le k$.
 \end{itemize}
  
 \begin{center}
