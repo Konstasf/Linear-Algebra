@@ -9,17 +9,11 @@
 \newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
 \newcommand{\msim}{\hspace{-2pt}\mathrel{\scalebox{1.25}[1]{$\sim$}}\hspace{-2pt}}
 % Equals
-
-\newcommand{\eqscale}{1}   % width of = and \nneq
-
+\newcommand{\eqscale}{1}  
 \DeclareMathSymbol{\defaulteq}{\mathrel}{operators}{"3D}
-
 \makeatletter
-% = (typed as =)
 \newcommand{\scaledeq}{\mathrel{\mathpalette\scaled@eq\relax}}
 \newcommand{\scaled@eq}[2]{\scalebox{\eqscale}[1]{$\m@th#1\defaulteq$}}
-
-% matching ≠ (typed as \nneq)
 \newcommand{\nneq}{\mathrel{\mathpalette\nneq@\relax}}
 \newcommand{\nneq@}[2]{\ooalign{\scalebox{\eqscale}[1]{$\m@th#1\defaulteq$}\cr
   \hidewidth$\m@th#1\vcenter{\hbox{\scalebox{0.7}{$\m@th#1/$}}}$\hidewidth\cr}}
@@ -42,8 +36,8 @@
 \newcommand{\ndiv@}[2]{\ooalign{$\m@th#1\mid$\cr
   \hidewidth$\m@th#1\vcenter{\hbox{\scalebox{\ndivslash}{$\m@th#1/$}}}$\hidewidth\cr}}
 \makeatother
-
-
+% \mathpzc
+\DeclareMathAlphabet{\mathpzc}{OT1}{pzc}{m}{it}
 
 % Dual map of f, written f' so it does not clash with the adjoint f^*.
 \newcommand{\dual}[1]{#1'}
@@ -72,6 +66,7 @@
 \usepackage{scalerel}
 \usepackage{anyfontsize}
 \usepackage{mathrsfs}
+
 % Theorem envs (heading, then a line break)
 \newtheoremstyle{breakplain}{\topsep}{\topsep}{\itshape}{0pt}{\bfseries}{.}{\newline}{}
 \newtheoremstyle{breakdef}{\topsep}{\topsep}{\normalfont}{0pt}{\bfseries}{.}{\newline}{}
@@ -804,7 +799,16 @@ Let $A,B\in \mathbb{M}_n(\mathbb{C})$ both of them being hermitian, then $[A,B]$
 \begin{ex}[\cite{GA17}*{Ex 283}]
     Let $A,B$ be square matrices with $ AB-B^2A^2=I $ and $ A^3+B^3=O $. Prove that $ BA-A^2B^2=I $.
 \end{ex}
-
+\begin{exs}[Gerstenhaber's Theorem]
+    Let $\mathscr{N}\leq \mathbb{M}_n(\mathbb{C})$ be a set of nilpotent matricies that can form a vector sub-space. Prove that it's maximal dimension is $\frac{n(n-1)}{2}$.\\
+    Note that $\begin{bmatrix}
+        0 & 1 \\
+        0 & 0 
+    \end{bmatrix}+\begin{bmatrix}
+        0 & 0 \\
+        1 & 0 
+    \end{bmatrix}$ is the sum of two nilpotent matricies that is not nillpotent.
+\end{exs}
 
 \newpage
 \section{Trace and Determinant}
@@ -919,11 +923,13 @@ The following properties are the most useful.
         x_1^{n-1} & x_2^{n-1}& \cdots & x_n^{n-1}
     \end{bmatrix}=\prod_{1\leq i < j \leq n} (x_j-x_i).\]
 \end{prop}
-\begin{prop}[Cauchy determinant]
+\begin{prop}[Cauchy Determinant]
     Let $A=\big(\frac{1}{x_i-y_j}\big)_{i,j}$ with $x_i\nneq y_j$ for all $i,j$. Then
     \[\det(A)=\frac{\prod_{1\leq j<i\leq n}(x_i-x_j)(y_j-y_i)}{\prod_{i=1}^n\prod_{j=1}^n(x_i-y_j)}.\]
 \end{prop}
+\begin{prop}[Hilbert Determinant]\label{Hilbert}
 The special case $x_i-y_j=i+j-1$ (e.g.\ $x_i=i$, $y_j=1-j$) is the \emph{Hilbert matrix} $\big(\frac1{i+j-1}\big)_{i,j}$, closely related to Hilbert's inequality for sequences.
+\end{prop}
 \begin{prop}[Circulant determinant]
     A matrix of the form
     \[C=\begin{bmatrix}
@@ -959,14 +965,6 @@ The special case $x_i-y_j=i+j-1$ (e.g.\ $x_i=i$, $y_j=1-j$) is the \emph{Hilbert
 \begin{exm}
     Let $A,B$ be square matrices. Prove that $ \Tr(AB)=\Tr(BA) $; hence $[A,B]$ always has trace $0$.
 \end{exm}
-\begin{exs}
-    Let $\mathscr{C}=\langle [A,B] \double | \double A,B \in \mathbb{M}_n(\mathbb{C})\rangle$ be the span of all commutators. Prove that:
-    \begin{itemize}
-        \item $\mathscr{C}$ is a subspace of $\mathbb{M}_n(\mathbb{C})$, what is it's dimension?
-        \item $\mathscr{C}=\Tr^{-1}(0)$. (So it is a manifold!)
-        \item \textup{(Shoda's theorem)} Every matrix in $\mathscr{C}$ is a single commutator $[A,B]$.
-    \end{itemize}
-\end{exs}
 \begin{exm}
     Prove that similar matrices have the same trace.
 \end{exm}
@@ -976,6 +974,9 @@ The special case $x_i-y_j=i+j-1$ (e.g.\ $x_i=i$, $y_j=1-j$) is the \emph{Hilbert
 \begin{exm}
     Prove that there are no $A,B\in \mathbb{M}_n(\mathbb{C})$ with $AB-BA=I$.
 \end{exm}
+\begin{ex}
+    Over $\mathbb{C}[x]$ consider the two endomorphisms $\mathscr{D}(p(x))=p'(x)$ and $\mathscr{L}(p(x))=xp(x)$, compute $[\mathscr{D},\mathscr{L}]$.
+\end{ex}
 \begin{ex}
     Let $A,B$ be square complex matrices. Prove that $|\Tr(A^*B)|^2 \leq \Tr(A^*A)\Tr(B^*B)$.
 \end{ex}
@@ -992,7 +993,7 @@ The special case $x_i-y_j=i+j-1$ (e.g.\ $x_i=i$, $y_j=1-j$) is the \emph{Hilbert
     Let $ A,B $ be real matrices of odd size with $ A^2 + B^2 = O $. Prove that $ [A,B]=AB-BA $ is not invertible.
 \end{exm}
 \begin{ex}
-    Prove Proposition \ref{VD}.
+    Prove \ref{VD}.
 \end{ex}
 \begin{ex}
     Compute $\det\big(\min(i,j)\big)_{i,j}$ and $\det\big(|i-j|\big)_{i,j}$.
@@ -1030,7 +1031,15 @@ The special case $x_i-y_j=i+j-1$ (e.g.\ $x_i=i$, $y_j=1-j$) is the \emph{Hilbert
     \end{bmatrix}\]
     is invertible?
 \end{exs}
-
+\begin{exs}[Shoda's Theorem]\label{Shodas}
+    Let $\mathscr{C}=\langle [A,B] \double | \double A,B \in \mathbb{M}_n(\mathbb{C})\rangle$ be the span of all commutators. Prove that:
+    \begin{itemize}
+        \item $\mathscr{C}$ is a subspace of $\mathbb{M}_n(\mathbb{C})$, what is it's dimension?
+        \item $\mathscr{C}=\Tr^{-1}(0)$. (So it is a manifold!)
+        \item \textup{(Shoda's theorem)} Every matrix in $\mathscr{C}$ is a single commutator $[A,B]$.
+    \end{itemize}
+    For a proof check out \cite{kahan1999trace0} found [\href{https://people.eecs.berkeley.edu/~wkahan/MathH110/trace0.pdf}{here}].
+\end{exs}
 \newpage
 \section{Rank inequalities and subspace inclusions}
 This section is devoted to rank inequalities, which come from inclusions between subspaces naturally attached to a map, mainly kernels and images.
@@ -1355,7 +1364,7 @@ This is the block version of the fact that the determinant of a triangular matri
     The last matrix has rank $\Rank(A-A^2)+n$.
 \end{proof}
 \begin{remark}
-    See also \cite{Pop2020}.
+    See also \cite{Pop2020} found [\href{https://arxiv.org/pdf/2010.00634}{here}].
 \end{remark}
 With this in mind, try to solve some of the rank exercises of the previous section using block matrices.
 
@@ -1468,7 +1477,7 @@ The eigenvectors for $\lambda$ are the non-zero vectors of $\Ker(A-\lambda I)$, 
 \begin{theorem}[Spectral mapping]
     For $A\in \mathbb{M}_n(\mathbb{C})$ and $f\in \mathbb{C}[x]$, $\sigma(f(A))=f(\sigma(A))$.
 \end{theorem}
-\begin{theorem}[Cayley--Hamilton]
+\begin{theorem}[Cayley-Hamilton]\label{CaHa}
     Every $A\in \mathbb{M}_n(\mathbb{F})$ satisfies $\chi_A(A)=O$.
 \end{theorem}
 Some useful properties of the characteristic polynomial:
@@ -1556,7 +1565,77 @@ Writing $\mathscr{A}$ for the algebraic and $\mathscr{G}$ for the geometric mult
 \end{minipage}
 \par\medskip
 The Jordan form also gives a non-algebraic description of the minimal polynomial: it is the $\mathrm{lcm}$ of the characteristic polynomials of the Jordan blocks. In the example above, $m_J(x)=(x-3)^3(x-2)^3(x-4)$.
-
+\begin{theorem}[Flander's Theorem*]
+    Let $A\in \mathmbox{M}_{n\cross m}(\mathbb{C})$ and $B\in \mathmbox{M}_{m\cross n}(\mathbb{C})$, then the jordan blocks assosietied to non-zero eigenvalues of $AB$ are in correspondance with the ones in $BA$ and the ones assosietied with $0$ can differ by size $1$.
+    
+\end{theorem}
+\begin{example}
+Suppose
+{\small
+\[
+AB\msim
+{\renewcommand{\arraystretch}{1}\setlength{\arraycolsep}{2pt}%
+\left[\begin{array}{cc|c|cc|ccc|cc|c}
+    \makebox[0.9em]{$3$} & \makebox[0.9em]{$1$} &  &  &  &  &  &  &  &  &  \\
+     & \makebox[0.9em]{$3$} &  &  &  &  &  &  &  &  &  \\ \hline
+     &  & \makebox[0.9em]{$-1$} &  &  &  &  &  &  &  &  \\ \hline
+     &  &  & \makebox[0.9em]{$2$} & \makebox[0.9em]{$1$} &  &  &  &  &  &  \\
+     &  &  &  & \makebox[0.9em]{$2$} &  &  &  &  &  &  \\ \hline
+     &  &  &  &  & \makebox[0.9em]{$\textcolor[RGB]{200,30,30}{0}$} & \makebox[0.9em]{$\textcolor[RGB]{200,30,30}{1}$} &  &  &  &  \\
+     &  &  &  &  &  & \makebox[0.9em]{$\textcolor[RGB]{200,30,30}{0}$} & \makebox[0.9em]{$\textcolor[RGB]{200,30,30}{1}$} &  &  &  \\
+     &  &  &  &  &  &  & \makebox[0.9em]{$\textcolor[RGB]{200,30,30}{0}$} &  &  &  \\ \hline
+     &  &  &  &  &  &  &  & \makebox[0.9em]{$\textcolor[RGB]{20,140,50}{0}$} & \makebox[0.9em]{$\textcolor[RGB]{20,140,50}{1}$} &  \\
+     &  &  &  &  &  &  &  &  & \makebox[0.9em]{$\textcolor[RGB]{20,140,50}{0}$} &  \\ \hline
+     &  &  &  &  &  &  &  &  &  & \makebox[0.9em]{$\textcolor[RGB]{30,80,200}{0}$}
+\end{array}\right]}
+\]}%
+Then three of the possible forms for $BA$ are
+{\footnotesize
+\[
+{\renewcommand{\arraystretch}{1}\setlength{\arraycolsep}{1.5pt}%
+\left[\begin{array}{cc|c|cc|cccc|c|c}
+    \makebox[0.9em]{$3$} & \makebox[0.9em]{$1$} &  &  &  &  &  &  &  &  &  \\
+     & \makebox[0.9em]{$3$} &  &  &  &  &  &  &  &  &  \\ \hline
+     &  & \makebox[0.9em]{$-1$} &  &  &  &  &  &  &  &  \\ \hline
+     &  &  & \makebox[0.9em]{$2$} & \makebox[0.9em]{$1$} &  &  &  &  &  &  \\
+     &  &  &  & \makebox[0.9em]{$2$} &  &  &  &  &  &  \\ \hline
+     &  &  &  &  & \makebox[0.9em]{$\textcolor[RGB]{200,30,30}{0}$} & \makebox[0.9em]{$\textcolor[RGB]{200,30,30}{1}$} &  &  &  &  \\
+     &  &  &  &  &  & \makebox[0.9em]{$\textcolor[RGB]{200,30,30}{0}$} & \makebox[0.9em]{$\textcolor[RGB]{200,30,30}{1}$} &  &  &  \\
+     &  &  &  &  &  &  & \makebox[0.9em]{$\textcolor[RGB]{200,30,30}{0}$} & \makebox[0.9em]{$\textcolor[RGB]{200,30,30}{1}$} &  &  \\
+     &  &  &  &  &  &  &  & \makebox[0.9em]{$\textcolor[RGB]{200,30,30}{0}$} &  &  \\ \hline
+     &  &  &  &  &  &  &  &  & \makebox[0.9em]{$\textcolor[RGB]{20,140,50}{0}$} &  \\ \hline
+     &  &  &  &  &  &  &  &  &  & \makebox[0.9em]{$\textcolor[RGB]{30,80,200}{0}$}
+\end{array}\right]}
+\quad
+{\renewcommand{\arraystretch}{1}\setlength{\arraycolsep}{1.5pt}%
+\left[\begin{array}{cc|c|cc|cc|cc|c|c|c}
+    \makebox[0.9em]{$3$} & \makebox[0.9em]{$1$} &  &  &  &  &  &  &  &  &  &  \\
+     & \makebox[0.9em]{$3$} &  &  &  &  &  &  &  &  &  &  \\ \hline
+     &  & \makebox[0.9em]{$-1$} &  &  &  &  &  &  &  &  &  \\ \hline
+     &  &  & \makebox[0.9em]{$2$} & \makebox[0.9em]{$1$} &  &  &  &  &  &  &  \\
+     &  &  &  & \makebox[0.9em]{$2$} &  &  &  &  &  &  &  \\ \hline
+     &  &  &  &  & \makebox[0.9em]{$\textcolor[RGB]{200,30,30}{0}$} & \makebox[0.9em]{$\textcolor[RGB]{200,30,30}{1}$} &  &  &  &  &  \\
+     &  &  &  &  &  & \makebox[0.9em]{$\textcolor[RGB]{200,30,30}{0}$} &  &  &  &  &  \\ \hline
+     &  &  &  &  &  &  & \makebox[0.9em]{$\textcolor[RGB]{20,140,50}{0}$} & \makebox[0.9em]{$\textcolor[RGB]{20,140,50}{1}$} &  &  &  \\
+     &  &  &  &  &  &  &  & \makebox[0.9em]{$\textcolor[RGB]{20,140,50}{0}$} &  &  &  \\ \hline
+     &  &  &  &  &  &  &  &  & \makebox[0.9em]{$\textcolor[RGB]{30,80,200}{0}$} &  &  \\ \hline
+     &  &  &  &  &  &  &  &  &  & \makebox[0.9em]{$\textcolor[RGB]{225,120,0}{0}$} &  \\ \hline
+     &  &  &  &  &  &  &  &  &  &  & \makebox[0.9em]{$\textcolor[RGB]{225,120,0}{0}$}
+\end{array}\right]}
+\quad
+{\renewcommand{\arraystretch}{1}\setlength{\arraycolsep}{1.5pt}%
+\left[\begin{array}{cc|c|cc|cc|c}
+    \makebox[0.9em]{$3$} & \makebox[0.9em]{$1$} &  &  &  &  &  &  \\
+     & \makebox[0.9em]{$3$} &  &  &  &  &  &  \\ \hline
+     &  & \makebox[0.9em]{$-1$} &  &  &  &  &  \\ \hline
+     &  &  & \makebox[0.9em]{$2$} & \makebox[0.9em]{$1$} &  &  &  \\
+     &  &  &  & \makebox[0.9em]{$2$} &  &  &  \\ \hline
+     &  &  &  &  & \makebox[0.9em]{$\textcolor[RGB]{200,30,30}{0}$} & \makebox[0.9em]{$\textcolor[RGB]{200,30,30}{1}$} &  \\
+     &  &  &  &  &  & \makebox[0.9em]{$\textcolor[RGB]{200,30,30}{0}$} &  \\ \hline
+     &  &  &  &  &  &  & \makebox[0.9em]{$\textcolor[RGB]{20,140,50}{0}$}
+\end{array}\right]}
+\]}
+\end{example}
 \newpage
 \subsection{Exercises}
 \begin{ext}
@@ -1601,6 +1680,9 @@ The Jordan form also gives a non-algebraic description of the minimal polynomial
 \begin{ex}
     Let $\mathscr{G}$ be a finite multiplicative subgroup of $\mathrm{GL}(n,\mathbb{C})$ and $S=\sum_{M\in \mathscr{G}} M$. Prove that if $\Tr(S)=0$ then $S=O$.
 \end{ex}
+\begin{ex}
+    Give a charaterazation of matricies $A\in \mathbb{M}_n(\mathbb{C})$ such that $A \msim A^2$.
+\end{ex}
 \begin{exm}
     Let $A\in \mathbb{M}_n(\mathbb{C})$, prove that if $\Tr(A^{k+i})=0$ for $i\in \{0,\dots,n-1 \}$ then $A$ is nilpotent.\\
     (Hint: \href{https://en.wikipedia.org/wiki/Newton%27s_identities}{Newton's identities})
@@ -1616,11 +1698,17 @@ The Jordan form also gives a non-algebraic description of the minimal polynomial
     Let $A,B \in \mathbb{M}_n(\mathbb{C})$ with $A=AB-BA+A^2B-2ABA+BA^2+A^2BA-ABA^2$. Prove that $\det(A)=0$. (As a challenge show that $A$ is nilpotent).
 \end{ex}
 \begin{ext}
-    Let $A\in \mathbb{M}_n(\mathbb{C})$. Prove that $A^T \thicksim A$, moreover they are unitarily simmilar.
+    Let $A\in \mathbb{M}_n(\mathbb{C})$. Prove that $A^T \msim A$.
 \end{ext}
 \begin{ex}[Sylvester Mapping]
     Let $A,B\in \mathbb{M}_n(\mathbb{C})$ and $f:\mathbb{M}_n(\mathbb{C}) \to \mathbb{M}_n(\mathbb{C})$, $f(X)=AX-XB$. Prove that $f$ is an isomorphism if and only if $A$ and $B$ have no common eigenvalue i.e. $\sigma(A)\cap \sigma(B)=\emptyset$
 \end{ex}
+\begin{ex}
+    Let $\mathscr{A}:\mathbb{M}_n(\mathbb{C})\to \mathbb{M}_n(\mathbb{C})$ with $X\mapsto AX-XA$ for some $A\in \mathbb{M}_n(\mathbb{C})$ calculate it's determinant.
+\end{ex}
+\begin{ext}
+    Let $A\in \mathbb{M}_n(\mathbb{C})$. Set $\mathpzc{r}_k=\rank(A^k)$ give two proofs that $\mathpzc{r}_k$ is convex meaning $\mathpzc{r}_{k+1}-\mathpzc{r}_k \geq \mathpzc{r}_k -\mathpzc{r}_{k-1}$ for $k\geq 2$.
+\end{ext}
 \begin{ex}
     Use the Jordan form to describe the matrices of size $2,3,4,5$ annihilated by $x^3+1$, and those annihilated by $x^4+1$.
 \end{ex}
@@ -1692,7 +1780,7 @@ This is a consequence of Newton's identities, and it shows that if $\Tr(A^i)=0$ 
 \end{ext}
 \newpage
 \section{Diagonal forms}
-\begin{theorem}[Schur's Triangularization Theorem]
+\begin{theorem}[Schur's Triangularization Theorem]\label{ST}
     For every $A\in \mathbb{M}_n(\mathbb{C})$ there is a unitary $U$ such that $A=U^*TU$ with $T$ upper triangular; the diagonal entries of $T$ are the eigenvalues of $A$ (with algebraic multiplicity).
 \end{theorem}
 \begin{remark}
@@ -1717,6 +1805,18 @@ This does not generalize directly to more than two matrices and is included only
 \begin{ex}
     Let $A\in \mathbb{M}_n(\mathbb{C})$. Prove that there is a unitary $U$ such that $A=U^* LU$ with $L$ lower triangular, whose diagonal entries are the eigenvalues of $A$.
 \end{ex}
+\begin{ex}
+    Let $A,B\in \mathbb{M}_n(\mathbb{C})$. Prove that $\sigma(A+B)\subseteq \sigma(A)+ \sigma(B)$ when $AB=BA$.
+\end{ex}
+\begin{exm}
+    Prove \ref{CaHa}.
+\end{exm}
+\begin{exs}
+    Let $\mathscr{C}$ be a vectors subspace of $\mathbb{M}_n(\mathbb{C})$ such that any two elements commute. Prove that it's dimension is at most $\lfloor n^2/4 \rfloor + 1 $.
+\end{exs}
+\begin{exs}[McCoy's Theorem]
+    Let $A,B\in \mathbb{M}_n(\mathbb{C})$. Prove that $A,B$ are simultaneously triangularizable if and only if $p(A,B)[A,B]$ is nillpotent for all $p(x,y)\in \mathbb{C}<x,y>$ (The space of non commuatative polynomial i.e. were $xy\neq yx$).
+\end{exs}
 
 \newpage
 \section{Transpose of A Matrix and Inner Products}
@@ -1765,8 +1865,14 @@ This is just as the spectral theorm but pins down basis on $\mathbb{R}^n$ meanin
     Let $A\in \mathbb{M}_n(\mathbb{C})$ with $A^*A^2=AA^*$. Prove that $A^2=A$.
 \end{ex}
 \begin{exm}
-    Let $P\in \mathbb{C}[x]$. Prove that if $A^*=P(A)$ then $A$ is unitarily diagonalizable.
+    Let $P\in \mathbb{C}[x]$. Prove that $A^*=P(A)$ if and only if $A$ is normal.
 \end{exm}
+\begin{ex}[Fuglede's Theorem (1950)]
+    Let $A,B\in \mathbb{M}_n(\mathbb{C})$ and $A$ normal such that $AB=BA$. Prove that $A^*B=BA^*$.
+\end{ex}
+\begin{ex}[Wiegmann's Theorem (1948)]
+    Let $A,B\in \mathbb{M}_n(\mathbb{C})$ such that $A,B$ and $AB$ are normal then $BA$ is normal.
+\end{ex}
 \begin{ex}
     Let $A\in \mathbb{M}_n(\mathbb{C})$ have all entries in $\{1,-1\}$.
     Prove that if $A$ is normal, then it has an eigenvalue $\lambda$ with $|\lambda|\geq \sqrt{n}$. Does this hold without the normality assumption?
@@ -1837,11 +1943,17 @@ For the standard inner product on $\mathbb{R}^n$ this is the usual Euclidean len
         \item the \emph{spectral norm}, the operator norm of $A:\mathbb{C}^n\to \mathbb{C}^n$ for the Euclidean norm.
     \end{itemize}
 \end{definition}
+\begin{definition}
+    For $A\in \mathbb{M}_n(\mathbb{C})$, let $\rho(A)=\max \{ |\lambda| \double | \double \lambda \in \sigma(A)\}$.
+\end{definition}
 \begin{prop}
-    For the spectral norm $\norm{AA^*}=\norm{A^*A}=\norm{A}^2$, and if $A$ is normal then $\norm{A}$ is the largest absolute value of an eigenvalue of $A$.
+    If $A\in \mathbb{M}_n(\mathbb{C})$ is normal then $\norm{A}=\rho(A)$.
+\end{prop}
+\begin{prop}
+    For the spectral norm we get that $\norm{AA^*}=\norm{A^*A}=\norm{A}^2$.
 \end{prop}
 \begin{remark}
-    Along with some other conditions the first part of the preciding lemma is called the $C*$ property that is in the heart of the theory of $C^*$ algebras.
+    Along with some other conditions the first part of the preciding prop is called the $C^*$ property that is in the heart of the theory of $C^*$ algebras.
 \end{remark}
 \begin{definition}\label{FInn}
     We may define an inner-product on $\mathbb{M}_n(\mathbb{C})$ via $\langle A,B \rangle=\Tr(AB^*)$, note that the indused norm is the Frobenius norm.
@@ -1872,9 +1984,45 @@ For the standard inner product on $\mathbb{R}^n$ this is the usual Euclidean len
     Prove that the mapping in \ref{FInn} is indeed an inner-product.
 \end{ex}
 \begin{ex}
-    Prove \ref{Shur's Ineq}.
+    Prove \ref{Shur's Ineq}.\\
+    (Hint: \ref{ST}.)
 \end{ex}
+\begin{ex}
+For all submultiplicative norms $\norm{\cdot}_{\mathscr{M}}$ we get $\rho(A)\leq \norm{A}_{\mathscr{M}}$.
+\end{ex}
+\begin{ex}
+    For $A\in \mathbb{M}_n(\mathbb{C})$ we get $\rho(A)=\lim \limits_{k\to \infty}\norm{A^k}^{\frac{1}{k}}$.
+\end{ex}
+\begin{exs}
+    For $A \in \mathbb{M}_n(\mathbb{C})$. Prove that $\norm{A}\leq \norm{A}_F \leq \sqrt{n}\norm{A}$, what are the equality cases?
+\end{exs}
+\begin{exs}[Hilbert's Inequality]
+    As in \ref{Hilbert}, let $H_n=(\frac{1}{i+j-1})_{i,j}$ a square matrix of size $n$. Prove that $\norm{H_n}\leq \pi$.
+    This can be used to prove Hilbert's inequality $|\sum\limits_n \sum\limits_m \frac{x_n \overline{y_m}}{n+m+1}|\leq \pi \norm{x_n}_{l_2}\norm{y_n}_{l_2}$.
+\end{exs}
+\begin{exs}[Böttcher–Wenzel]
+    Let $A,B \in \mathbb{M}_n(\mathbb{C})$ show that $\norm{AB-BA}_F\leq \sqrt{2}\norm{A}_F \norm{B}_F$.
+\end{exs}
+\begin{exs}
+    For $A\in \mathbb{M}_n(\mathbb{C})$ define the \emph{Rayleigh Quotient} $\mathscr{R}_A(x)=\frac{x^*Ax}{x^*x}$, we call it's image over the non-zero vectors the \emph{Numerical Range} of $A$ denoted by $\mathscr{W}(A)$. Prove the following:
+    \begin{itemize}
+        \item $\frac{1}{2}\norm{A}\leq w(A) \leq \norm{A}$, with $w(A)=\max{ \{|z| \double | \double z \in \mathscr{W}(A)} \}$.
+        \item If $A$ is normal then $\mathscr{W}(A)=\mathrm{conv}\{ \lambda_1, \ldots , \lambda_n\}$ i.e. the convex hull of $A$'s eigenvalues.
+        \item (Toeplitz–Hausdorff) $\mathscr{W}(A)$ is always convex.
+    \end{itemize}
+    A set is called convex if for all $x,y \in C$ we have the sengment joining them is in $C$ meaning $(1-t)x+ty\in C$ with $t\in[0,1]$.\\
+    $\mathrm{conv}\{ \lambda_1, \ldots , \lambda_n\}=\{ \sum\limits_{i=1}^n t_i\lambda_i \double | \double t_i\geq 0 \double \sum\limits_{i=1}^n t_i=1\}$ this is called the \emph{Convex Hull} of $\{ \lambda_1, \ldots ,\lambda_n \}$ and it is the smallest by inclusion convex subset of $\mathbb{C}$ containing the set $\{ \lambda_1, \ldots ,\lambda_n \}$.
 
+\end{exs}
+\begin{exs}
+    Let $A\in \mathbb{M}_n(\mathbb{C})$, then $A$ is unitarily simmilar to a matrix with all diagonal element being $\Tr(A)/n$.
+    Note that this can help in the proof of \ref{Shodas}.
+\end{exs}
+\begin{exs}
+    Let $\mathscr{A}$ be a self-adjoint subalgebra of $\mathbb{M}_n(\mathbb{C})$ that contains $I$. Define $\mathscr{A}'=\{X\in \mathbb{M}_n(\mathbb{C}) \double | \double [A,X]=0 \double \forall A\in \mathscr{A}\} $.
+    Show that $(\mathscr{A}')'=\mathscr{A}$.\\
+    Note: This follows Von Neumann's double commutant theorem on $C^*$ algebras.
+\end{exs}
 \newpage
 \section{General ideas and problems}
 Here we provide solutions to some of the proposed problems that may use a combination of the techniques we mentioned so far.
@@ -1950,7 +2098,7 @@ Here we provide solutions to some of the proposed problems that may use a combin
 
 \end{example}
 \begin{example}Exercise \ref{P}\\
-    Since $\det(A^p+I)$ is zero we get that we must have an eigenvalue such that $\zeta^p+1=$ but $\zeta+1\nneq 0$. Since the matrix is over $\mathbb{Q}$
+    Since $\det(A^p+I)$ is zero we get that we must have an eigenvalue such that $\zeta^p+1=0$ but $\zeta+1\nneq 0$. Since the matrix is over $\mathbb{Q}$
      both it's characteristic and minimal polynomials are over $\mathbb{Q}$ considering the dimension is $p$ we argue that $\Phi_{2p}(x)=\Phi_p(-x)| m_A(x)$ so this implies that amongst the $p$ possible eigenvalues of $A$
       $p-1$ of them are the non-real roots of $\Phi_p(-x)$, denote as $\lambda$ the other eigenvalue of $A$, we know that $\tr(A)=\lambda + \sum\limits_{\Phi_p(\zeta)=0} \zeta=\lambda+1$ by Vieta's formulas. All that is left is to invoke the spectral 
       mapping theorem to argue that $\lambda + 1$ is an eigenvalue of $A+I$.
@@ -2012,8 +2160,8 @@ Change of basis is the same thing as above: take $f$ to be the identity, since w
 \end{tikzcd}\]
 So we get that the matrix that behaves like $f$ with respect to $\mathcal{B}^V_2$, $\mathcal{B}^W_2$ is given by $YAX$.
 The fact that $X,Y$ are invertible follows from the fact that the identity is an isomorphism. In terms of change of basis matrices, if $P$ is the change of basis matrix from $\mathcal{B}^V_1$ to $\mathcal{B}^V_2$ and $Q$ the one from $\mathcal{B}^W_1$ to $\mathcal{B}^W_2$, then $X=P$ and $Y=Q^{-1}$, so the new matrix is $Q^{-1}AP$. For $V=W$ and the same basis on both sides this is $P^{-1}AP$, which is exactly similarity of matrices.
-\subsection{Inner Products, Gramians and Duality}
-Let $V$ be a complex vector space of dimension $n$ with an inner product $\langle\cdot,\cdot\rangle$, linear in the first argument (as in Section 1). Everything below also works over $\mathbb{R}$ by dropping the conjugations.
+\subsection{Inner Products and Gramians}
+Let $V$ be a complex vector space of dimension $n$ with an inner product $\langle\cdot,\cdot\rangle$, linear in the first argument (as in Section 2). Everything below also works over $\mathbb{R}$ by dropping the conjugations.
 
 \begin{definition}
     If $\mathcal{B}=(x_1,x_2,\ldots,x_n)$ is an ordered basis, we define the \emph{Gramian Matrix} $\mathscr{G}=(\langle x_j,x_i \rangle)_{i,j}$, a hermitian matrix.
@@ -2032,12 +2180,12 @@ Notice that this gives us a quick way of calculating inner products with respect
     \end{itemize}
 \end{prop}
 \subsection{Rings and Ideals}
-All rings are commutative with $1$.
+All rings are commutative with a unit $1$.
  
 \begin{definition}
 An \emph{integral domain} is a ring with $1\nneq0$ and no zero divisors ($ab=0\Rightarrow a=0$ or $b=0$).
 A \emph{field} is a ring in which every nonzero element is a unit.
-An \emph{ideal} $I\subseteq R$ is an additive subgroup with $RI\subseteq I$; it is \emph{principal} if $I=(a)=aR$.
+An \emph{ideal} $I\subseteq R$ is an additive subgroup with $r\cdot i \in I$ \double $\forall i$\double$\in I$ and $\forall r\in R$; it is \emph{principal} if $I=(a)=aR$.
 A proper ideal $M$ is \emph{maximal} if no ideal lies strictly between $M$ and $R$.
 \end{definition}
  
@@ -2048,34 +2196,22 @@ For an ideal $I\nneq R$: \ $I$ is maximal $\iff$ $R/I$ is a field.
 \subsection*{PIDs and Euclidean domains}
  
 \begin{definition}
-A \emph{PID} is an integral domain in which every ideal is principal.
-A \emph{Euclidean domain} is an integral domain with a map $N:R\setminus\{0\}\to\mathbb{Z}_{\ge0}$ such that
+A \emph{Principal Ideal Domain} or commonly denoted as \emph{PID} is an integral domain in which every ideal is principal.
+A \emph{Euclidean Domain} is an integral domain with a map $N:R\setminus\{0\}\to \mathbb{N}$ such that
 for all $a$ and $b\nneq0$ there are $q,r$ with $a=bq+r$ and $r=0$ or $N(r)<N(b)$.
 \end{definition}
+\begin{remark}
+    For a generalization check out \cite{samuel1971euclidean} and \cite{hiblot1976}.    
+\end{remark}
  
 \begin{theorem}
 Every Euclidean domain is a PID.
 \end{theorem}
-\begin{proof}
-Given an ideal $I\nneq0$, pick $b\in I\setminus\{0\}$ with $N(b)$ minimal. For $a\in I$, write $a=bq+r$;
-then $r\in I$, so minimality forces $r=0$. Hence $I=(b)$.
-\end{proof}
  
 \begin{theorem}[{$\mathbb{F}[x]$ is a PID}]
 Let $\mathbb{F}$ be a field. For $f,g\in \mathbb{F}[x]$, $g\nneq0$, there are unique $q,r$ with $f=gq+r$, $r=0$ or $\deg r<\deg g$.
-Hence $\mathbb{F}[x]$ is Euclidean with $N=\deg$, and so a PID: every nonzero ideal is generated by any of its
-elements of least degree.
+Hence $\mathbb{F}[x]$ is Euclidean with $N=\deg$, and so a PID: every nonzero ideal is generated by any of its elements of least degree.
 \end{theorem}
-\begin{proof}[Sketch]
-If $\deg f\ge\deg g$, subtract $a_nb_m^{-1}x^{n-m}g$ from $f$ to lower the degree, and induct.
-This uses that the leading coefficient $b_m$ of $g$ is invertible.
-\end{proof}
- 
-\begin{remark}
-For $A\in \mathbb{M}_n(\mathbb{F})$, the set $\{p\in \mathbb{F}[x]: p(A)=0\}$ is a nonzero ideal (Cayley--Hamilton), so it equals
-$(m_A)$ for a unique monic $m_A$, the \emph{minimal polynomial}. The PID property fails for $\mathbb{Z}[x]$:
-the ideal $(2,x)$ is not principal.
-\end{remark}
  
 \begin{corollary}
 For nonzero $f\in \mathbb{F}[x]$: \ $f$ irreducible $\iff$ $(f)$ maximal $\iff$ $\mathbb{F}[x]/(f)$ is a field.
@@ -2101,8 +2237,8 @@ root $\alpha\in\mathbb{C}$, which is then a root of both $f$ and $g$.
 \end{proof}
  
 \begin{corollary}
-$f$ has no repeated root in $\mathbb{C}$ $\iff$ $\gcd(f,f')=1$. In particular, irreducible polynomials over
-$\mathbb{Q}$ have distinct roots. Also $\gcd(x^m-1,x^n-1)=x^{\gcd(m,n)}-1$.
+A polynomial $f$ has no repeated root in $\mathbb{C}$ $\iff$ $\gcd(f,f')=1$. In particular, irreducible polynomials over
+$\mathbb{Q}$ have distinct roots.
 \end{corollary}
  
 \subsection*{Irreducibility over $\mathbb{Q}$}
@@ -2110,50 +2246,48 @@ $\mathbb{Q}$ have distinct roots. Also $\gcd(x^m-1,x^n-1)=x^{\gcd(m,n)}-1$.
 \begin{theorem}
 Let $f=a_nx^n+\dots+a_0\in\mathbb{Z}[x]$.
 \begin{enumerate}
-  \item \emph{Gauss:} if $f$ factors in $\mathbb{Q}[x]$, it factors in $\mathbb{Z}[x]$ with factors of the same degrees.
-  \item \emph{Rational roots:} a root $p/q$ in lowest terms has $p\divides a_0$, $q\divides a_n$.
+  \item \emph{Gauss:} If $f$ factors in $\mathbb{Q}[x]$, it factors in $\mathbb{Z}[x]$ with factors of the same degrees.
+  \item \emph{Rational roots:} A root $p/q$ in lowest terms has $p\divides a_0$, $q\divides a_n$.
         For $\deg f\le3$, irreducible $\iff$ no rational root.
-  \item \emph{Eisenstein:} if a prime $p$ divides $a_0,\dots,a_{n-1}$, $p\ndivides a_n$, $p^2\ndivides a_0$, then $f$ is irreducible.
-  \item \emph{Mod $p$:} if $p\ndivides a_n$ and $\bar f$ is irreducible in $\mathbb{F}_p[x]$, then $f$ is irreducible.
+  \item \emph{Eisenstein:} If a prime $p$ divides $a_0,\dots,a_{n-1}$, $p\ndivides a_n$, $p^2\ndivides a_0$, then $f$ is irreducible.
+  \item \emph{Mod $p$:} If $p\ndivides a_n$ and $\bar f$ is irreducible in $\mathbb{F}_p[x]$, then $f$ is irreducible.
   \item \emph{Shift:} $f(x)$ is irreducible $\iff$ $f(x+c)$ is irreducible.
 \end{enumerate}
 \end{theorem}
- 
-\begin{example}
-For $p$ prime, $\Phi_p(x+1)=\frac{(x+1)^p-1}{x}=\sum_{k=1}^{p}\binom{p}{k}x^{k-1}$ is Eisenstein at $p$,
-so $\Phi_p=x^{p-1}+\dots+x+1$ is irreducible.
-\end{example}
  
 \subsection*{Cyclotomic polynomials}
  
 \begin{definition}
 $\displaystyle\Phi_n(x)=\prod_{\substack{1\le k\le n\\ \gcd(k,n)=1}}\bigl(x-e^{2\pi ik/n}\bigr)$, \quad $\deg\Phi_n=\varphi(n)$.
 \end{definition}
- 
-The roots of $\Phi_n$ are the \emph{primitive} $n$-th roots of unity, i.e.\ those of order exactly $n$.
- 
-\begin{theorem}
+ The roots of $\Phi_n$ are the \emph{primitive} $n$-th roots of unity, i.e.\ those of order exactly $n$.
+ \begin{prop}
+    For $n,m \in \mathbb{N}$ we get that $\gcd(x^n-1,x^m-1)=x^{\gcd(m,n)}-1$.
+\end{prop}
+
+\begin{theorem} Some properties of Cyclotomic polynomials.
 \begin{enumerate}
-  \item $x^n-1=\prod_{d\divides n}\Phi_d(x)$, hence $n=\sum_{d\divides n}\varphi(d)$.
-  \item $\Phi_n\in\mathbb{Z}[x]$ and is monic (induction on $n$, dividing $x^n-1$ by the monic $\prod_{d\divides n,\,d<n}\Phi_d$).
+  \item $x^n-1=\prod_{d\divides n}\Phi_d(x)$, hence $n=\sum_{d\divides n}\varphi(d)$. (By patitioning all the numbers with their $\gcd$ with $n$).
+  \item $\Phi_n\in\mathbb{Z}[x]$ and is monic .
   \item $\Phi_n(x)=\prod_{d\divides n}\bigl(x^d-1\bigr)^{\mu(n/d)}$ (M\"obius inversion).
   \item $\Phi_n$ is irreducible over $\mathbb{Q}$, so it is the minimal polynomial of every primitive $n$-th root
         of unity.
 \end{enumerate}
 \end{theorem}
-\begin{proof}[Idea of (4)]
-Let $\zeta$ be a primitive root with minimal polynomial $f\divides\Phi_n$, and $p\ndivides n$ a prime.
-If $\zeta^p$ were not a root of $f$, then $f(x)$ and $g(x^p)$ would share the root $\zeta$, where $g$ is
-the minimal polynomial of $\zeta^p$; so $f\divides g(x^p)$. Mod $p$, $g(x^p)\equiv g(x)^p$, so $\bar f$ and $\bar g$ share
-a factor, and $x^n-1$ would have a repeated root in $\overline{\mathbb{F}}_p$. This is impossible, since
-$\gcd(x^n-1,nx^{n-1})=1$ in $\mathbb{F}_p[x]$. So $f(\zeta^p)=0$ for all $p\ndivides n$; iterating gives $f(\zeta^k)=0$ for all
-$\gcd(k,n)=1$, so $f=\Phi_n$.
-\end{proof}
+For the last one just use show that $\Phi_p(x+1)$ is irreducible by Eisenstein's critirion for the prime $p$.
+%\begin{proof}[Idea of (4)]
+%Let $\zeta$ be a primitive root with minimal polynomial $f\divides\Phi_n$, and $p\ndivides n$ a prime.
+%If $\zeta^p$ were not a root of $f$, then $f(x)$ and $g(x^p)$ would share the root $\zeta$, where $g$ is
+%the minimal polynomial of $\zeta^p$; so $f\divides g(x^p)$. Mod $p$, $g(x^p)\equiv g(x)^p$, so $\bar f$ and $\bar g$ share
+%a factor, and $x^n-1$ would have a repeated root in $\overline{\mathbb{F}}_p$. This is impossible, since
+%$\gcd(x^n-1,nx^{n-1})=1$ in $\mathbb{F}_p[x]$. So $f(\zeta^p)=0$ for all $p\ndivides n$; iterating gives $f(\zeta^k)=0$ for all
+%$\gcd(k,n)=1$, so $f=\Phi_n$.
+%\end{proof}
  
-\begin{prop}[Computing rules]
+\begin{prop}[Computations Rules]
 Let $p$ be prime and $n\ge1$.
 \begin{itemize}
-  \item $\Phi_p(x)=x^{p-1}+\dots+x+1$ \ and \ $\Phi_{p^k}(x)=\Phi_p\bigl(x^{p^{k-1}}\bigr)$.
+  \item $\Phi_p(x)=\frac{x^p-1}{x-1}=x^{p-1}+\dots+x+1$ \ and \ $\Phi_{p^k}(x)=\Phi_p\bigl(x^{p^{k-1}}\bigr)$.
   \item $\Phi_{pn}(x)=\Phi_n(x^p)$ if $p\divides n$, \ and \ $\Phi_{pn}(x)=\Phi_n(x^p)/\Phi_n(x)$ if $p\ndivides n$.
   \item $\Phi_{2n}(x)=\Phi_n(-x)$ for odd $n>1$.
   \item For $n\ge2$: $\Phi_n(0)=1$ and $\Phi_n$ is palindromic, $x^{\varphi(n)}\Phi_n(1/x)=\Phi_n(x)$.
@@ -2165,17 +2299,7 @@ Let $p$ be prime and $n\ge1$.
 $\Phi_{12}(x)=\dfrac{(x^{12}-1)(x^2-1)}{(x^6-1)(x^4-1)}=\dfrac{x^6+1}{x^2+1}=x^4-x^2+1$,
 or, by the rules, $\Phi_{12}(x)=\Phi_6(x^2)=x^4-x^2+1$.
 \end{example}
- 
-\paragraph{Link to matrices.}
-If $A\in\mathbb{M}_k(\mathbb{F})$ satisfies $A^n=I$, then $m_A\divides x^n-1$.
-\begin{itemize}
-  \item Over $\mathbb{C}$: $x^n-1$ has distinct roots, so $A$ is diagonalizable with eigenvalues $n$-th roots of unity.
-  \item Over $\mathbb{Q}$: $m_A$ is a product of distinct $\Phi_d$ with $d\divides n$, and the characteristic
-        polynomial is a product of (possibly repeated) $\Phi_d$, $d\divides n$.
-  \item The order of $A$ is $\operatorname{lcm}\{d:\Phi_d\divides m_A\}$. For example, if $A^p=I$ with $p$ prime
-        and $A\nneq I$, then $\Phi_p\divides m_A$, so $p-1\le k$.
-\end{itemize}
- 
+
 \begin{center}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{>{$}r<{$} >{$}l<{$} @{\qquad} >{$}r<{$} >{$}l<{$}}
@@ -2198,6 +2322,18 @@ n & \Phi_n(x) & n & \Phi_n(x)\\
 \smallskip
 {\small All $n$ with $\varphi(n)\le10$.}
 \end{center}
+ 
+\paragraph{Applications On Matrices}
+If $A\in\mathbb{M}_k(\mathbb{F})$ satisfies $A^n=I$, then $m_A\divides x^n-1$.
+\begin{itemize}
+  \item Over $\mathbb{C}$: $x^n-1$ has distinct roots, so $A$ is diagonalizable with eigenvalues $n$-th roots of unity.
+  \item Over $\mathbb{Q}$: $m_A$ is a product of distinct $\Phi_d$ with $d\divides n$, and the characteristic
+        polynomial is a product of (possibly repeated) $\Phi_d$, $d\divides n$.
+  \item The order of $A$ is $\operatorname{lcm}\{d:\Phi_d\divides m_A\}$. For example, if $A^p=I$ with $p$ prime
+        and $A\nneq I$, then $\Phi_p\divides m_A$, so $p-1\le k$.
+\end{itemize}
+ 
+
  
 
 \addcontentsline{toc}{section}{References}
@@ -2311,6 +2447,32 @@ n & \Phi_n(x) & n & \Phi_n(x)\\
    date={2016},
    pages={951--960},
    doi={10.1007/s00010-016-0412-4},
+}
+\bib{kahan1999trace0}{misc}{
+  author={Kahan, W.},
+  title={Only Commutators Have Trace Zero},
+  date={1999-06-10},
+  note={Note, Mathematics Department, University of California, Berkeley},
+  eprint={https://people.eecs.berkeley.edu/~wkahan/MathH110/trace0.pdf},
+}
+\bib{samuel1971euclidean}{article}{
+  author={Samuel, Pierre},
+  title={About Euclidean rings},
+  journal={J. Algebra},
+  volume={19},
+  number={2},
+  date={1971},
+  pages={282--301},
+  doi={10.1016/0021-8693(71)90110-4},
+}
+\bib{hiblot1976}{article}{
+  author={Hiblot, Jean-Jacques},
+  title={Sur les anneaux euclidiens},
+  journal={Bull. Soc. Math. France},
+  volume={104},
+  date={1976},
+  pages={33--50},
+  doi={10.24033/bsmf.1814},
 }
 \end{biblist}
 \end{bibdiv}
