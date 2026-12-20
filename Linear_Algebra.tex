@@ -611,10 +611,63 @@ $
 \begin{prop}
     Every finite dimensional inner-product space has an orthonormal basis.
 \end{prop}
+\begin{prop}
+    A norm on a $\mathbb{C}$-vector space $V$ is a funtion $\norm{\cdot}:V\to \mathbb{R}$ satisfying the following: \begin{itemize}
+        \item $\norm{x+y}\leq \norm{x}+\norm{y}$, for all $x,y \in V$.
+        \item $\norm{\lambda x}=|\lambda|\norm{x}$, for all $\lambda\in \mathbb{C}$ and $x\in V$.
+        \item $\norm{x}=0 \iff x=0$.
+    \end{itemize}
+\end{prop}
+A space that has a norm is called a \emph{Normed} space.
+\begin{prop}
+    On any inner product space $V$ we can define a norm by $\norm{x}=\sqrt{\langle x,x \rangle}$.
+\end{prop}
+In general it is not true that every normed space is an inner product space.
+\begin{prop}[Pythagora's Theorem]\label{Pythagora}
+    Let $V$ be a $\mathbb{C}$-inner product space and $w,v$ two vectors that are normal to each other. Then $\norm{w+v}^2=\norm{w}^2+\norm{v}^2$.
+\end{prop}
+\begin{definition}
+    For $V$ a $\mathbb{C}$-vector space with an inner product and $v_1,\ldots, v_i$ a list of liniearly independent vectors we may define a matrix with $\mathscr{G}=(\langle v_j,v_i \rangle)_{i,j}$, this is always invertible when the vectors are linear independent.
+\end{definition}
 \begin{ex}
     Prove that $\Ker(f^*)=\mathrm{Im}(f)^\perp$ and $\mathrm{Im}(f^*)=\Ker(f)^\perp$.
 \end{ex}
-
+\begin{ex}[Cauchy-Schwarz]
+    Let $V$ be an inner-product space and $v,w\in V$. Prove that  $|\langle v,w \rangle| \leq \norm{w}\norm{v}$.
+\end{ex}
+\begin{ex}
+    Prove \ref{Pythagora}.
+\end{ex}
+\begin{ex}
+    Prove that on an inner product space $V$ the Gramian of $v_1,\ldots ,v_n$ is invertible if and only if $v_i$ are liniearly independent.
+\end{ex}
+\subsection{Minimization}
+Many times we would like to know how small can a vector be subject to some constraints here we will give a way to solve some of these problems.
+\begin{prop}
+    Let $V$ be an inneinner productrproduct space over $\mathbb{C}$ that is not necessarily finite and $v_1, \cdots v_n$ liniearly independent vectors. Let $w$ be a vector such that $\langle w,v_i \rangle=a_i$ then we can calculate both the minimum norm of $w$ and in the equality case express it as a combination of the $v_i$'s.
+\end{prop}
+\begin{proof}
+    We will write $w$ as $w= c_1 v_1 + \cdots + c_n v_n + R$ where $R\in \mathrm{span}\{v_1,\ldots, v_n \}^\perp$. Now we can solve for $c_i$ by taking inner products meaning $$\langle w,v_i \rangle = c_1 \langle v_1,v_i \rangle + c_2 \langle v_2 , v_i \rangle + \cdots + c_n \langle v_n , v_i \rangle$$
+    this gives rise to a system of equations of the form $\mathscr{G}A=B$ where $\mathscr{G}$ is the Gramian of $v_1,\ldots,v_n$ as we argued above this always has a unique solution. Setting $w'=c_1 v_1 + \cdots +c_n v_n$ we get $w=w'+R$ with $\langle w', R \rangle =0$, so $\norm{w}^2=\norm{w'}^2+\norm{R}^2\geq \norm{w'}^2$, meaning the minimum norm of $w$ is that of $w'$ and $w'$ is uniquely defined by the restrictions.
+\end{proof}
+Many times we will be getting the $v_i$'s normal to each other and so the Gramian will be diagonal, or you can skip it entirely by taking the inner product with $w$.
+\begin{example}
+    Let $f\in \mathrm{C}[0,\pi]$ such that $\int\limits_0^\pi f(x)\sin(x)\mathrm{d}x=\int\limits_0^\pi f(x)\cos(x)\mathrm{d}x=1$.\\ Find the minimum of $\int\limits_0^\pi f(x)^2\mathrm{d}x$.
+\end{example}
+We can apply the above idea directly by taking $f(x)=A \sin(x)+B\cos(x)+R$ with $R\in \mathrm{span}\{ \sin(x),\cos(x)\}^\perp$. Taking inner products we get $A=\frac{1}{\norm{\sin(x)}^2}$ and $B=\frac{1}{\norm{\cos(x)}^2}$ since $\langle \sin(x),\cos(x) \rangle = 0$. We get $\norm{f}^2\geq (\frac{\norm{\sin(x)}}{\norm{\sin(x)}^2})^2+(\frac{\norm{\cos(x)}}{\norm{\cos(x)}^2})^2$ with equality when $f(x)=A \sin(x)+B \cos(x)$.\\
+All that is left to do is to calculate $\norm{\sin(x)}=\sqrt{\int \limits_0^\pi \sin(x)^2 \mathrm{d}x}=\sqrt{\int \limits_0^\pi \cos(x)^2 \mathrm{d}x}=\norm{\cos(x)}$ and $\int\limits_0^\pi \sin(x)^2 \mathrm{d}x=\frac{\pi}{2}$.
+\begin{ex}
+    Let $f\in \mathrm{C}^1[0,1]$ such that $$\int\limits_0^1 f(x)\mathrm{d}x=\int\limits_0^1 xf(x)\mathrm{d}x=1.$$ Find the minimum of $\displaystyle\int\limits_0^1 (f'(x))^2 \mathrm{d}x$ and determine up to a constant $f$ that attaines the minimum.
+\end{ex}
+\begin{ex}[IMC 2025 P2]
+    Let $f\in \mathrm{C}^2[-1,1]$ such that $$\int\limits_{-1}^{1} f(x)\mathrm{d}x=0 \text{ and } f(1)=f(-1)=1.$$ Find the minimum of $\displaystyle\int\limits_{-1}^1 (f''(x))^2 \mathrm{d}x$ and determine all the functions that attain the minimum.
+\end{ex}
+\begin{ex}
+    Let $n\geq 2$ find the minimum of $\sum_{k=0}^{n} x_k^2$ subject to $\sum_{k=0}^{n} kx_k=1$ and $\sum_{k=0}^{n} x_k=0$.
+\end{ex}
+\begin{ex}
+    Let $f \in \mathrm{C}[0,1]$. Find the maximum of $\int_0^1 x^2 f(x)\mathrm{d}x$ subject to $\int_0^1 f(x)\mathrm{d}x=0$ and $\int_0^1 f(x)^2\mathrm{d}x=1$.
+\end{ex}
 \newpage
 \section{Matrices}
 \begin{definition}
